@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Nowhere.net · 个人桌面</title>
+  <link rel="icon" href="assets/Nowhere-icons/home.png">
+  <link rel="stylesheet" href="desktop.css">
+  <link rel="stylesheet" href="weather.css">
+  <link rel="stylesheet" href="props.css">
+  <link rel="stylesheet" href="cats.css">
+  <script defer src="content.js"></script>
+  <script defer src="postcards.js"></script>
+  <script defer src="visitor-content.js"></script>
+  <script defer src="guestbook-public.js"></script>
+  <script defer src="guestbook.js"></script>
+  <script defer src="sound.js"></script>
+  <script defer src="desktop.js"></script>
+  <script defer src="weather.js"></script>
+  <script defer src="cats.js"></script>
+  <script defer src="props.js"></script>
+</head>
+<body>
+<main id="desk">
+  <div class="world"><div class="cubes" aria-hidden="true"><img class="near" src="assets/scene/near.png" alt=""><img class="middle" src="assets/scene/middle.png" alt=""><img class="far" src="assets/scene/far.png" alt=""></div><button class="spot crt" title="点亮旧电脑" aria-label="点亮旧电脑" data-open="crt"></button><button class="spot door" title="推开草地上的门" aria-label="推开草地上的门" data-open="door"></button></div>
+  <header><span class="planet" aria-hidden="true"></span><div><h1>Nowhere.net</h1><small>你的个人角落 · A Personal Space on the Internet</small></div></header>
+  <nav id="icons" aria-label="桌面图标"></nav><div id="windows"></div>
+</main>
+<footer><button id="start" aria-controls="menu" aria-expanded="false"><img src="assets/Nowhere-icons/home.png" alt="">开始</button><div id="tasks"></div><button id="player-toggle" aria-expanded="false" aria-controls="player">♫ 播放器</button><time id="clock"></time></footer>
+<aside id="player" aria-label="桌面音乐播放器" hidden><div class="bar"><img src="assets/Nowhere-icons/works.png" alt=""><strong>Now Playing…</strong><button id="player-hide" aria-label="收起播放器">_</button></div><div class="display"><div class="meters" aria-hidden="true"></div><span>Distant Summer</span><time id="elapsed">00:00</time></div><div class="deck"><button id="listen" aria-pressed="false">▶ 播放</button><label>音量 <input id="volume" type="range" min="0" max="100" value="48"></label></div><small id="audio-status" role="status"></small></aside>
+<nav id="menu" aria-label="开始菜单" hidden></nav>
+<template id="home">
+  <article class="mail-card" aria-label="来自 Nowhere 的明信片">
+    <section class="mail-front" data-card-front>
+      <small class="home-caption">明信片正面</small>
+      <div class="mail-photo">
+        <img src="assets/scene/postcard.webp" width="400" height="302" alt="草地上的旧电脑，屏幕映着蓝天，远处是高架桥">
+        <span class="mail-stamp"><span lang="en">Nowhere</span><strong data-card-weather>晴天</strong></span>
+      </div>
+      <h2 data-card-title>欢迎来到 Nowhere</h2>
+      <p data-card-signature></p>
+    </section>
+    <section class="mail-back" data-card-back hidden>
+      <h2 data-card-season></h2>
+      <p data-card-bio></p>
+    </section>
+    <div class="mail-edge"><button type="button" data-card-next>下一张</button><button type="button" data-card-flip>翻面读短句</button></div>
+  </article>
+  <section class="home-intro" aria-label="关于我">
+    <h3>关于我</h3>
+    <p></p>
+  </section>
+</template>
+<template id="diary"><h2>记录</h2><button class="entry" data-open="note"><small>2026.12.01</small><b>会飞的猫留下了</b></button></template>
+<template id="note"><small>建站手记 · 2026.12.01</small><h2>会飞的猫留下了</h2><p>今天决定把草地上的巨大猫影撤掉。会飞的猫留下了。</p><div class="study"><img class="photo" src="assets/scene/final-study.webp" alt="定稿后的草地、漂浮的小猫与草方块"><div role="group" aria-label="对照两版草地"><button data-study="shadow" aria-pressed="false">猫影草稿</button><button data-study="final" aria-pressed="true">定稿</button></div></div><button data-open="diary">回到记录</button></template>
+<template id="works"><div class="path">Nowhere / 作品</div><div class="blank"></div><div class="status">0 个项目</div></template>
+<template id="links"><h2>友情链接</h2><p>这里给朋友们的站点留了位置。</p><div class="status">0 个链接</div></template>
+<template id="guestbook">
+  <section class="guest-wall" aria-label="公开留言">
+    <div class="guest-heading"><h2 tabindex="-1">公开留言</h2><button type="button" data-write-guest data-open="guestbook/write" disabled>写留言</button></div>
+    <p class="wall-state" role="status">正在读取留言…</p>
+    <ul class="guest-entries"></ul>
+    <div class="guest-wall-tools"><button type="button" data-refresh-wall>刷新留言</button><small data-static-wall hidden>静态访客版 · 仅供阅读</small></div>
+  </section>
+  <section class="guest-write" aria-label="写留言" hidden>
+    <div class="guest-heading"><h2 tabindex="-1">写留言</h2><button type="button" data-return-wall>返回留言板</button></div>
+    <p class="guest-help">站主审核通过后，你的留言会出现在公开留言板。</p>
+    <form><label>昵称<input name="nickname" maxlength="30" autocomplete="nickname" required></label>
+      <label>留言<textarea name="message" rows="3" maxlength="500" required></textarea></label>
+      <button type="submit" disabled>提交留言</button><p class="guest-feedback" role="status"></p>
+    </form>
+  </section>
+</template>
+<template id="door"><h2>你似乎曾经来过这里。</h2><p>要推开这扇门吗？</p><button data-cross-door>是</button> <button data-close>回到桌面</button></template>
+<template id="crt"><div class="mini"><strong>Nowhere.net</strong><button data-open="random-about"><img src="assets/Nowhere-icons/about.png" alt="">了解本站的主人</button></div></template>
+<template id="wallpaper"><img class="photo" src="assets/landscape.png" alt="Nowhere 完整横版壁纸"></template>
+<script defer src="player.js"></script>
+</body></html>
