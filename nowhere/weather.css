@@ -1,0 +1,84 @@
+/* All paintings use the same camera, so the sprites and hotspots align in every season. */
+.weather-plate {
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  opacity:0;
+  pointer-events:none;
+}
+.weather-plate.visible {opacity:1}
+/* The blue-black door briefly fills the view, then swings away from its left hinge. */
+.door-passage {
+  position:absolute;
+  inset:-1px;
+  z-index:2147483647;
+  transform-origin:left center;
+  background:linear-gradient(90deg,#101a26,#223340 82%,#3c484c 99.4%,#8a856a);
+  box-shadow:4px 0 16px #15202a66;
+}
+.door-weather-status {
+  position:absolute;
+  width:1px;
+  height:1px;
+  clip-path:inset(50%);
+  overflow:hidden;
+  white-space:nowrap;
+}
+@media(min-width:701px) {
+  #menu .compact-scene-link {display:none}
+}
+@media (prefers-reduced-motion:no-preference) {
+  [data-motion=on] .weather-plate {transition:opacity .55s ease}
+}
+[data-weather=cloudy] .cubes img {filter:sepia(.14) saturate(.88) brightness(.93)}
+[data-weather=rain] .cubes img {filter:saturate(.65) brightness(.58) drop-shadow(0 1px 1px #314854)}
+[data-weather=snow] .cubes .near {content:url(assets/scene/near-snow.png)}
+[data-weather=snow] .cubes .middle {content:url(assets/scene/middle-snow.png)}
+[data-weather=snow] .cubes .far {content:url(assets/scene/far-snow.png)}
+/* A visitor's uploaded wallpaper gets a light treatment of its own. */
+[data-weather=cloudy] .custom-wallpaper {filter:saturate(.65) contrast(.92) brightness(.92)}
+[data-weather=rain] .custom-wallpaper {filter:saturate(.56) brightness(.74)}
+[data-weather=snow] .custom-wallpaper {filter:saturate(.55) contrast(.82) brightness(1.12)}
+.weather-particles {pointer-events:none}
+.weather-particles {
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  inset: 0;
+}
+.weather-control {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  margin: 0;
+  white-space: nowrap;
+  color: #242936;
+  font: 14px Tahoma,"Microsoft YaHei",sans-serif;
+}
+.weather-control select {
+  font: inherit;
+  color: inherit;
+  background-color: #f3f2ea;
+  border: 2px inset #ecebe4;
+  min-height: 28px;
+  cursor: pointer;
+}
+.weather-control select:focus-visible {
+  outline: 2px dotted #143579;
+  outline-offset: 1px;
+}
+.weather-menu {
+  justify-content: space-between;
+  margin: 3px 0 0;
+  padding: 5px;
+  border-top: 1px solid #999d93;
+}
+#menu {
+  max-height: calc(100dvh - 52px);
+  overflow-y: auto;
+}
+@media(max-width:700px) {
+  .weather-tray span {position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+  .weather-control select {min-height:38px}
+}

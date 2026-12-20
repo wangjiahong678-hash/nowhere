@@ -1,0 +1,1 @@
+globalThis.SEA_BOTTLES = [];

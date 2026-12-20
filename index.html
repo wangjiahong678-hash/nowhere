@@ -1,78 +1,126 @@
 <!doctype html>
-<html lang="zh-CN">
+<html lang="zh-CN" data-static="true">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>Nowhere.net · 个人桌面</title>
-  <link rel="icon" href="assets/Nowhere-icons/home.png">
-  <link rel="stylesheet" href="desktop.css">
-  <link rel="stylesheet" href="weather.css">
-  <link rel="stylesheet" href="props.css">
-  <link rel="stylesheet" href="cats.css">
-  <script defer src="content.js"></script>
-  <script defer src="postcards.js"></script>
-  <script defer src="visitor-content.js"></script>
-  <script defer src="guestbook-public.js"></script>
-  <script defer src="guestbook.js"></script>
-  <script defer src="sound.js"></script>
-  <script defer src="desktop.js"></script>
-  <script defer src="weather.js"></script>
-  <script defer src="cats.js"></script>
-  <script defer src="props.js"></script>
-</head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>温橘海 · 私人影集</title>
+<meta name="description" content="在我还能记得的时候，把我留在这里。温橘海的海边私人站点，收存海上黄昏影集、时光轴、私人电台、漂流瓶与灯塔信箱。">
+<meta name="theme-color" content="#091a32">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:site_name" content="温橘海">
+<meta property="og:title" content="温橘海 · 私人影集">
+<meta property="og:description" content="在我还能记得的时候，把我留在这里。温橘海的海边私人站点，收存海上黄昏影集、时光轴、私人电台、漂流瓶与灯塔信箱。">
+<meta property="og:image" content="https://wangjiahong678-hash.github.io/nowhere/harbor.webp">
+<meta property="og:image:type" content="image/webp">
+<meta property="og:image:width" content="1672">
+<meta property="og:image:height" content="941">
+<meta property="og:image:alt" content="温橘海：深夜蓝海、蕾丝窗帘、灯塔与游轮，一格橘色海上落日、花枝、黑猫与旧电脑">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="温橘海 · 私人影集">
+<meta name="twitter:description" content="在我还能记得的时候，把我留在这里。温橘海的海边私人站点，收存海上黄昏影集、时光轴、私人电台、漂流瓶与灯塔信箱。">
+<meta name="twitter:image" content="https://wangjiahong678-hash.github.io/nowhere/harbor.webp">
+<meta name="twitter:image:alt" content="温橘海：深夜蓝海、蕾丝窗帘、灯塔与游轮，一格橘色海上落日、花枝、黑猫与旧电脑">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="apple-touch-icon.png" sizes="180x180">
+<link rel="preload" as="image" href="harbor.webp" fetchpriority="high">
+<link rel="stylesheet" href="home.css">
+<link rel="stylesheet" href="coast.css">
+<script defer src="nowhere/content.js"></script>
+<script defer src="nowhere/sound.js"></script>
+<script defer src="sea-data.js"></script>
+<script defer src="published.js"></script>
+<script defer src="home.js"></script>
+<script defer src="breeze.js"></script>
+<script defer src="coast.js"></script>
+<meta property="og:url" content="https://wangjiahong678-hash.github.io/nowhere/"></head>
 <body>
-<main id="desk">
-  <div class="world"><div class="cubes" aria-hidden="true"><img class="near" src="assets/scene/near.png" alt=""><img class="middle" src="assets/scene/middle.png" alt=""><img class="far" src="assets/scene/far.png" alt=""></div><button class="spot crt" title="点亮旧电脑" aria-label="点亮旧电脑" data-open="crt"></button><button class="spot door" title="推开草地上的门" aria-label="推开草地上的门" data-open="door"></button></div>
-  <header><span class="planet" aria-hidden="true"></span><div><h1>Nowhere.net</h1><small>你的个人角落 · A Personal Space on the Internet</small></div></header>
-  <nav id="icons" aria-label="桌面图标"></nav><div id="windows"></div>
+<main>
+<div class="stage">
+  <canvas id="curtain" aria-hidden="true"></canvas>
+  <button class="hotspot lighthouse" data-page="mail" title="给未来的自己写信" aria-label="灯塔信箱"></button>
+  <div class="clear-sea" aria-hidden="true"></div>
+  <div class="beam" aria-hidden="true"></div>
+  <div class="glints" aria-hidden="true"></div>
+  <button class="liner" data-page="map" title="鸣笛，打开足迹地图" aria-label="游轮 · 足迹地图"></button>
+  <button class="hotspot gate" data-page="album" aria-label="点击落日，打开影集"></button>
+  <a class="hotspot machine" href="nowhere/index.html" aria-label="打开旧电脑，进入 Nowhere"></a>
+  <button class="hotspot cat" aria-label="摸摸黑猫"></button>
+  <button class="hotspot branch" data-page="memory" aria-label="花枝 · 记忆碎片" title="拾起一段记忆"></button>
+  <button class="hotspot water" data-page="bottles" aria-label="海面 · 漂流瓶" title="捞一只漂流瓶">
+   <svg viewBox="0 0 36 50" width="29" aria-hidden="true"><g transform="rotate(32 18 25)" stroke="#eddbb3" stroke-width="1.3"><path fill="#bc8051" d="M14 3h8v7h-8z"/><path fill="#26667b" d="M13 8h10v3h-2v7q6 3 6 7v16q0 3-4 3H13q-4 0-4-3V25q0-4 6-7v-7h-2z"/><path fill="#ffdb95" d="M13 26h10v12H13z"/><path d="M12 22v13" stroke="white"/></g></svg>
+  </button>
+  <span id="meow" role="status"></span>
+  <div class="petals" aria-hidden="true"></div>
+</div>
+<header>
+<svg viewBox="0 0 74 50" width="67" aria-label="日升海面" role="img">
+<circle cx="41" cy="16" r="12" fill="#ff9053"/>
+<path d="M2 32Q16 31 26 21Q34 16 44 25Q53 31 71 22Q59 36 42 30Q31 25 25 28Q11 34 2 32M5 39Q23 31 33 32T69 33Q51 42 37 37Q31 35 5 39M21 44Q29 39 42 42L55 42Q42 46 21 44" fill="currentColor"/></svg>
+<nav><button data-page="album">影集</button><button data-page="notes">时光轴</button><button data-page="guide">探索</button><button data-page="about">关于我</button></nav>
+</header>
+<section class="intro">
+<div class="kicker">WEN JU HAI</div>
+<h1>温橘海<span class="stamp">私藏</span></h1>
+<p>在我还能记得的时候，<br>把我留在这里。</p>
+<a class="enter" href="nowhere/index.html"><svg width="22" height="20" viewBox="0 0 22 20" fill="none" stroke="currentColor" stroke-width="1.3"><rect x="2" y="1" width="18" height="14" rx="1"/><path d="M5 4h12v8H5zM9 15v3m4-3v3M5 18h12"/></svg>进入 Nowhere <span>↗</span></a>
+</section>
+<footer><button data-page="album"><span class="dot"></span>01 <i></i> 海上黄昏　＋</button></footer>
+<aside>
+<button id="station" data-page="radio" aria-label="私人电台" title="私人电台">♫</button>
+<button id="music" aria-pressed="false" title="海浪与琴声 · 潮汐"><span aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><b>听海</b></button>
+<button id="motion" aria-pressed="true" aria-label="场景动画" title="暂停动画">Ⅱ</button>
+</aside>
+<audio id="tide" loop preload="none"></audio>
+<audio id="horn" src="horn.mp3" preload="none"></audio>
 </main>
-<footer><button id="start" aria-controls="menu" aria-expanded="false"><img src="assets/Nowhere-icons/home.png" alt="">开始</button><div id="tasks"></div><button id="player-toggle" aria-expanded="false" aria-controls="player">♫ 播放器</button><time id="clock"></time></footer>
-<aside id="player" aria-label="桌面音乐播放器" hidden><div class="bar"><img src="assets/Nowhere-icons/works.png" alt=""><strong>Now Playing…</strong><button id="player-hide" aria-label="收起播放器">_</button></div><div class="display"><div class="meters" aria-hidden="true"></div><span>Distant Summer</span><time id="elapsed">00:00</time></div><div class="deck"><button id="listen" aria-pressed="false">▶ 播放</button><label>音量 <input id="volume" type="range" min="0" max="100" value="48"></label></div><small id="audio-status" role="status"></small></aside>
-<nav id="menu" aria-label="开始菜单" hidden></nav>
-<template id="home">
-  <article class="mail-card" aria-label="来自 Nowhere 的明信片">
-    <section class="mail-front" data-card-front>
-      <small class="home-caption">明信片正面</small>
-      <div class="mail-photo">
-        <img src="assets/scene/postcard.webp" width="400" height="302" alt="草地上的旧电脑，屏幕映着蓝天，远处是高架桥">
-        <span class="mail-stamp"><span lang="en">Nowhere</span><strong data-card-weather>晴天</strong></span>
-      </div>
-      <h2 data-card-title>欢迎来到 Nowhere</h2>
-      <p data-card-signature></p>
-    </section>
-    <section class="mail-back" data-card-back hidden>
-      <h2 data-card-season></h2>
-      <p data-card-bio></p>
-    </section>
-    <div class="mail-edge"><button type="button" data-card-next>下一张</button><button type="button" data-card-flip>翻面读短句</button></div>
-  </article>
-  <section class="home-intro" aria-label="关于我">
-    <h3>关于我</h3>
-    <p></p>
-  </section>
-</template>
-<template id="diary"><h2>记录</h2><button class="entry" data-open="note"><small>2026.12.01</small><b>会飞的猫留下了</b></button></template>
-<template id="note"><small>建站手记 · 2026.12.01</small><h2>会飞的猫留下了</h2><p>今天决定把草地上的巨大猫影撤掉。会飞的猫留下了。</p><div class="study"><img class="photo" src="assets/scene/final-study.webp" alt="定稿后的草地、漂浮的小猫与草方块"><div role="group" aria-label="对照两版草地"><button data-study="shadow" aria-pressed="false">猫影草稿</button><button data-study="final" aria-pressed="true">定稿</button></div></div><button data-open="diary">回到记录</button></template>
-<template id="works"><div class="path">Nowhere / 作品</div><div class="blank"></div><div class="status">0 个项目</div></template>
-<template id="links"><h2>友情链接</h2><p>这里给朋友们的站点留了位置。</p><div class="status">0 个链接</div></template>
-<template id="guestbook">
-  <section class="guest-wall" aria-label="公开留言">
-    <div class="guest-heading"><h2 tabindex="-1">公开留言</h2><button type="button" data-write-guest data-open="guestbook/write" disabled>写留言</button></div>
-    <p class="wall-state" role="status">正在读取留言…</p>
-    <ul class="guest-entries"></ul>
-    <div class="guest-wall-tools"><button type="button" data-refresh-wall>刷新留言</button><small data-static-wall hidden>静态访客版 · 仅供阅读</small></div>
-  </section>
-  <section class="guest-write" aria-label="写留言" hidden>
-    <div class="guest-heading"><h2 tabindex="-1">写留言</h2><button type="button" data-return-wall>返回留言板</button></div>
-    <p class="guest-help">站主审核通过后，你的留言会出现在公开留言板。</p>
-    <form><label>昵称<input name="nickname" maxlength="30" autocomplete="nickname" required></label>
-      <label>留言<textarea name="message" rows="3" maxlength="500" required></textarea></label>
-      <button type="submit" disabled>提交留言</button><p class="guest-feedback" role="status"></p>
-    </form>
-  </section>
-</template>
-<template id="door"><h2>你似乎曾经来过这里。</h2><p>要推开这扇门吗？</p><button data-cross-door>是</button> <button data-close>回到桌面</button></template>
-<template id="crt"><div class="mini"><strong>Nowhere.net</strong><button data-open="random-about"><img src="assets/Nowhere-icons/about.png" alt="">了解本站的主人</button></div></template>
-<template id="wallpaper"><img class="photo" src="assets/landscape.png" alt="Nowhere 完整横版壁纸"></template>
-<script defer src="player.js"></script>
+<dialog aria-labelledby="heading">
+<div class="paper">
+<div class="bar"><h2 id="heading"></h2><button id="close" aria-label="关闭">×</button></div>
+<section id="album">
+<div class="tools"><button id="favorite" aria-pressed="false">♡ 收藏</button><button id="overview" aria-expanded="false" aria-controls="contactSheet">▦　全部照片</button><button id="filter" aria-pressed="false">只看收藏</button></div>
+<p id="albumStatus" role="status"></p>
+<div id="contactSheet" hidden></div>
+<figure><button id="enlarge" aria-label="放大照片"><img id="shot" alt="" decoding="async"></button><figcaption><h3></h3><p></p></figcaption></figure>
+<div class="controls"><button id="prev" aria-label="上一张">←</button><output></output><button id="next" aria-label="下一张">→</button></div>
+</section>
+<section id="guide"><p class="hint" id="clock"></p><div id="paths"></div>
+<label>海边的光线 <select id="light"><option value="auto">跟随本地时间</option><option value="dawn">清晨</option><option value="day">白昼</option><option value="dusk">黄昏原景</option><option value="night">深夜</option></select></label></section>
+<section id="notes"><div id="years" class="row"></div><div id="events"></div></section>
+<section id="memory"><div class="print"></div><h3></h3><p></p><div class="tools"><button data-page="notes">回到时光轴</button><button id="again">再拾一片 ↻</button></div></section>
+<section id="map">
+<p class="hint">记忆里的小城 · 示意图，点地图标记查看。也可以在空白处留下自己的足迹。</p>
+<div id="chart" aria-label="小城示意图">
+<svg viewBox="0 0 480 240" preserveAspectRatio="none" aria-hidden="true"><path fill="#183849" d="M0 0H480V76Q387 86 347 145T182 178T0 221Z"/>
+<g fill="none" stroke="#96c0c3" stroke-opacity=".4"><path d="M0 50L235 89 480 17M72 0L45 199M175 0L135 164M0 146L400 43M305 0L330 161M0 182L380 110M232 0L255 164" stroke-width="3"/><path d="M0 82L399 161M113 0L83 195M0 124L297 42M0 20L421 96M366 0L389 112M0 162L322 95M205 0L242 197"/><path stroke="#ffc18d" d="M0 221Q77 148 182 178T347 145T480 76"/></g>
+<text x="359" y="211" fill="#729eb6" letter-spacing="8">温橘海</text></svg></div>
+<p id="place" role="status"></p>
+<form id="pinForm" class="row"><input required maxlength="28" placeholder="地点名称" aria-label="地点名称"><select aria-label="足迹类型"><option>去过</option><option>想去</option></select><button>标在图上</button></form>
+<p class="hint">新标记只保存在本机。先点图选位置，再填地名。</p><div id="pins"></div></section>
+<section id="radio"><div class="record"></div><h3 id="song"></h3><p id="story"></p>
+<div class="row"><input id="seek" type="range" min="0" max="96" value="0" aria-label="播放进度"><span id="elapsed">0:00</span></div>
+<div class="tools"><button id="backSong">上一首</button><button id="listen">播放</button><button id="nextSong">下一首</button></div>
+<p class="hint">关掉窗口也能继续听。</p>
+<a class="enter" href="https://music.163.com/#/search/m/?s=Cafun%C3%A9%20Tek%20It" target="_blank" rel="noopener noreferrer">站外选曲 · Cafuné — Tek It ↗</a></section>
+<section id="bottles"><div class="print"></div><p id="paper"></p><div class="tools"><span id="origin"></span><button id="fish">再捞一只 ↻</button></div>
+<p class="hint" id="mode"></p><form id="throw"><textarea required maxlength="160" placeholder="写一句话，留给下一个靠岸的人。" aria-label="漂流瓶内容"></textarea><div class="tools"><button type="button" id="removeBottle">删除这只瓶子</button><button type="submit">投入海里</button></div></form><p id="sent" role="status"></p></section>
+<section id="mail">
+<h3>给未来的自己</h3>
+<p class="hint">到约定那天，回来点亮灯塔拆信。信件只保存在此浏览器，未加密，清除网站数据会丢失。不会发送邮件。</p>
+<form id="letter">
+<textarea aria-label="信的内容" maxlength="3000" required placeholder="今天的海是深蓝色的。你那边呢？"></textarea>
+<div class="tools"><label>拆信日 <input type="date" required></label><button type="submit">封存信件</button></div>
+</form>
+<p role="status" id="notice"></p>
+<div id="letters"></div>
+</section>
+<section id="about">
+<h3>你好，我是温橘海。</h3>
+<p>想和在意的人去看看世界，吃点好吃的。也想有大把时间待在家里，折腾自己喜欢的东西。</p>
+<p>小时候的暑假，没留下多少照片。我想给十年后的自己留个地方，回来看看今天的我。</p>
+<p>院子里的旧电脑还开着。点进去，就能到我的另一片草地。</p>
+<a class="enter" href="nowhere/index.html">去 Nowhere 看看　↗</a>
+</section>
+</div></dialog>
 </body></html>

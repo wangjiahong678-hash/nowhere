@@ -1,0 +1,35 @@
+.cat-layer{position:absolute;inset:0;pointer-events:none}
+.cat-patch,.cat-sprite{display:block;pointer-events:none;visibility:hidden}
+.cat-patch{position:absolute}
+.cat-sprite{width:100%;height:100%;transform-origin:center 85%}
+.cat-layer button.scene-cat{
+  position:absolute;display:block;pointer-events:auto;cursor:pointer;
+  min-width:0;min-height:0;margin:0;padding:0;border:0;
+  background:none;box-shadow:none;color:#202438;touch-action:manipulation
+}
+.scene-cat::before{
+  content:"";position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);
+  width:max(100%,28px);height:max(100%,28px)
+}
+.cat-voice{
+  visibility:hidden;pointer-events:none;position:absolute;left:60%;bottom:103%;
+  padding:2px 5px;background:#fffadf;color:#27273a;border:1px solid #474856;
+  box-shadow:1px 2px 0 #232b3c55;white-space:nowrap;font:13px/1.3 Tahoma,"Microsoft YaHei",sans-serif
+}
+.responding .cat-voice{visibility:visible}
+.cat-layer[data-ready] .cat-patch.responding,
+.cat-layer[data-ready] .responding .cat-sprite{visibility:visible}
+.custom-wallpaper .cat-layer{display:none}
+@media(pointer:coarse){
+  .scene-cat::before{width:max(100%,44px);height:max(100%,44px)}
+}
+@media(max-width:700px) and (orientation:portrait){
+  /* Bring the edge-cropped tabby into the phone's sky; keep its old position clean. */
+  .world .cat-layer[data-ready] [data-cat=orange].cat-patch,
+  .world .cat-layer[data-ready] [data-cat=orange] .cat-sprite{visibility:visible}
+  .world .cat-layer[data-ready] button[data-cat=orange]{
+    left:calc(68% + 4cqw)!important;top:11%!important;
+    width:23cqw!important;height:auto!important;aspect-ratio:150/106
+  }
+  .world:not(.custom-wallpaper) .cubes .near{left:calc(68% + 3cqw);top:35%}
+}

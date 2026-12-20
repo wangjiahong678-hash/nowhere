@@ -1,0 +1,43 @@
+.wallpaper-stage {
+  position:relative;
+  margin:8px 0;
+}
+.wallpaper-stage > .photo {
+  display:block;
+  width:100%;
+  height:auto;
+  margin:0;
+}
+.can-wobble {
+  position:absolute;
+  pointer-events:none;
+}
+.ground-prop,
+.inside button.ground-prop {
+  position:absolute;
+  transform:translate(-50%,-50%);
+  padding:0;
+  min-width:24px;
+  min-height:24px;
+  border:0;
+  border-radius:2px;
+  background:transparent;
+  cursor:pointer;
+  touch-action:manipulation;
+}
+.ground-prop.tapped[data-prop=can]::before {
+  content:"♪";
+  position:absolute;
+  bottom:100%;
+  left:50%;
+  color:#fff6c9;
+  font:bold 16px/1 Georgia,serif;
+  text-shadow:1px 1px 1px #182034,-1px -1px 1px #182034;
+  pointer-events:none;
+}
+@media (pointer:coarse) {
+  .ground-prop,.inside button.ground-prop {
+    min-width:44px;
+    min-height:44px;
+  }
+}
