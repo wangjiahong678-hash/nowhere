@@ -4,13 +4,28 @@
   const ctx=panel.getContext('2d');
   if(!ctx)return;
   const reduced=matchMedia('(prefers-reduced-motion: reduce)');
-  const plate=new Image();
+  const plate=document.querySelector('#seaLight');
+  const sea=document.querySelector('#sailing');
+  const ship=sea.getContext('2d');
+  const main=document.querySelector('main');
+  panel.width=Math.round(plate.width*.26);
+  panel.height=plate.height;
+  // Move the vessel and its reflection together. Only stretch the water beside it.
+  function sail(){
+    const offset=15*Math.cos(elapsed*Math.PI/38)-10;
+    const x=736,y=508,h=sea.height;
+    ship.drawImage(plate,x,y,73,h,0,0,73+offset,h);
+    ship.drawImage(plate,x+73,y,167,h,73+offset,0,167,h);
+    ship.drawImage(plate,x+240,y,32,h,240+offset,0,32-offset,h);
+  }
   let frame=0, elapsed=0, previous=0;
   function draw(now){
     frame=requestAnimationFrame(draw);
     if(now-previous<1000/30)return;
-    elapsed+=Math.min(65,now-previous)/1000;
+    if(!dialog.open&&!main.classList.contains("paused")&&!document.hidden)elapsed+=Math.min(65,now-previous)/1000;
     previous=now;
+    sail();
+    if(!panel.offsetWidth)return;
     const w=panel.width,h=panel.height;
     for(let y=0;y<h;y+=2){
       const v=y/h;
@@ -28,19 +43,16 @@
   const dialog=document.querySelector('dialog');
   function sync(){
     cancelAnimationFrame(frame);
-    if(reduced.matches)ctx.clearRect(0,0,panel.width,panel.height);
-    if(!panel.offsetWidth||dialog.open||document.hidden||reduced.matches||
-       document.querySelector('main').classList.contains('paused'))return;
-    if(!plate.src)plate.src='harbor.webp';
-    if(!plate.naturalWidth)return;
+    ctx.clearRect(0,0,panel.width,panel.height);
+    ship.clearRect(0,0,sea.width,sea.height);
+    if(!main.classList.contains('lit')||reduced.matches)return;
     previous=performance.now();
-    frame=requestAnimationFrame(draw);
+    draw(previous+34);
+    if(dialog.open||document.hidden||main.classList.contains('paused'))cancelAnimationFrame(frame);
   }
-  plate.onload=()=>{
-    panel.width=Math.round(plate.naturalWidth*.26);
-    panel.height=plate.naturalHeight;
-    sync();
-  };
+  plate.addEventListener('paint',()=>{
+    if(dialog.open||main.classList.contains('paused'))sync();
+  });
   new MutationObserver(sync).observe(document.querySelector('main'),{attributes:true,attributeFilter:['class']});
   reduced.addEventListener('change',sync);
   document.addEventListener('visibilitychange',sync);
@@ -48,3 +60,4 @@
   new MutationObserver(sync).observe(dialog,{attributes:true,attributeFilter:['open']});
   sync();
 })();
+

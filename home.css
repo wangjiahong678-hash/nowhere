@@ -72,20 +72,27 @@ figure p{margin:4px 0;font-size:15px}
 @media(max-height:630px) and (orientation:landscape){main{min-height:365px}.intro{top:23%}h1{font-size:12vh}.intro p{font-size:15px;margin-bottom:0}header{top:2%}footer{bottom:0}header svg{width:44px}}
 @media(prefers-reduced-motion:reduce){*,*:before{animation:none!important;transition:none!important}}
 /* Match the two clean plates to the same horizon at every aspect ratio. */
-.clear-sea,.beam,.glints,.liner{position:absolute;pointer-events:none}
-.clear-sea{inset:0;background:url(inlay.webp) center/100% 100%;
- mask-image:radial-gradient(ellipse 13% 6% at 54% 49%,black 82%,transparent),radial-gradient(ellipse 8% 9% at 53.4% 62%,black 75%,transparent);
- clip-path:polygon(41% 39%,60.25% 39%,60.25% 74%,46% 74%,46% 55%,41% 53%)}
-.beam{left:40.55%;top:51%;width:18%;height:8%;filter:blur(clamp(2px,.38vw,8px));transform-origin:left center;animation:sweep 14s infinite ease-in-out}
+#seaLight,.sunset,#sailing,.beam,.glints,.liner{position:absolute;pointer-events:none}
+#seaLight,.sunset{inset:0;width:100%;height:100%}
+.sunset{background:url(sky-dusk.webp) center/100% 100% no-repeat;opacity:0;
+ mask-image:linear-gradient(90deg,transparent 60.25%,#000 60.6% 79.1%,transparent 79.5%),linear-gradient(transparent 20.7%,#000 23% 64%,transparent 72%);
+ mask-composite:intersect}
+.lit .sunset{opacity:1}
+#sailing{left:44%;top:54%;width:16.27%;height:14.35%;mask-image:linear-gradient(transparent,#000 26% 70%,transparent)}
+main{--sunlight:0;--beam:1}
+.stage:after{content:"";position:absolute;inset:0;pointer-events:none;opacity:var(--sunlight);background:linear-gradient(90deg,#08182a30,#06193188 22%,transparent 57%),linear-gradient(#07183355,transparent 23% 78%,#04172e66)}
+@media(max-aspect-ratio:6/5),(max-width:740px) and (orientation:portrait){
+ main{background:linear-gradient(155deg,rgb(51 95 141 / var(--sunlight)),rgb(109 166 201 / var(--sunlight))),linear-gradient(155deg,#071326,#1c3454)}
+ .stage:after{background:linear-gradient(transparent 77%,#04172e88)}
+}
+.beam{left:40.55%;top:51%;width:18%;height:8%;filter:opacity(var(--beam)) blur(clamp(2px,.38vw,8px));transform-origin:left center;animation:sweep 14s infinite ease-in-out}
 .beam:before,.beam:after{content:"";position:absolute;pointer-events:none}
 .beam:before{inset:0;clip-path:polygon(0 44%,100% 0,100% 100%,0 56%);background:linear-gradient(90deg,#ffe5aaae,#ffc27344 42%,transparent)}
 .beam:after{left:0;top:50%;width:18%;aspect-ratio:1;transform:translate(-50%,-50%);background:radial-gradient(#ffefb9aa,transparent 68%)}
 @keyframes sweep{0%,100%{transform:translateY(-50%) rotate(-16deg);opacity:.42}50%{transform:translateY(-50%) rotate(8deg);opacity:.94}}
-.liner{left:47.5%;top:56%;width:12%;height:13%;pointer-events:auto;animation:sail 38s ease-in-out infinite alternate}
-.liner:before{content:"";position:absolute;inset:0;background:url(harbor.webp) 53.9773% 64.3678% /833.3333% 769.2308% no-repeat;mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent),linear-gradient(transparent,#000 13%,#000 54%,transparent);mask-composite:intersect}
+.liner{left:47.5%;top:56%;width:12%;height:13%;pointer-events:auto;}
 .liner:after{content:"";position:absolute;inset:20% 12% 40%;background:radial-gradient(ellipse,#ffd79450,transparent 70%);opacity:0;transition:opacity .55s}
 .liner:hover:after,.liner.calling:after{opacity:1}
-@keyframes sail{from{transform:translateX(3%)}to{transform:translateX(-30%)}}
 .glints{left:25%;top:63.5%;width:53%;height:23%;overflow:hidden;mask-image:linear-gradient(black,transparent)}
 .glints i{position:absolute;height:1px;background:linear-gradient(90deg,transparent,#fff2c1,transparent);opacity:0;animation:ripple 4s ease-in-out infinite}
 @keyframes ripple{50%{opacity:.78;transform:translate(6px,2px) scaleX(1.7)}100%{transform:translate(9px,4px)}}

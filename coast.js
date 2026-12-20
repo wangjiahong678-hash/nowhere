@@ -38,14 +38,139 @@ function remember(){
 $('#again').onclick=remember;
 const light=$('#light');
 light.value=readList('light')[0]||'auto';
+if(!light.value) light.value='auto';
+let previewMinute=null;
+const drawTimeRing=(()=>{
+ const ring=document.querySelector('#skyRing'), c=ring.getContext('2d');
+ const label=document.querySelector('#moment'), buttons=[...document.querySelectorAll('#scrub [data-at]')];
+ const tau=Math.PI*2, wrap=m=>(m%1440+1440)%1440;
+ const delta=(a,b)=>wrap(a-b+720)-720;
+ function point(m){
+   const t=m*tau/1440;
+   return [165-141*Math.cos(t),51-39*Math.sin(2*t)];
+ }
+ // A half twist exchanges the two edges after a full circuit.
+ const palette=[[193,219,241],[201,221,238],[255,230,190],[255,223,166],[255,198,124],[255,178,112],[255,208,163],[224,212,204],[193,219,241]];
+ function color(m,k=1){
+   const n=wrap(m)/180,i=Math.floor(n),u=n-i;
+   return 'rgb('+palette[i].map((v,j)=>Math.round(k*(v*(1-u)+palette[i+1][j]*u))).join(',')+')';
+ }
+ const band=document.createElement('canvas');band.width=ring.width;band.height=ring.height;
+ const g=band.getContext('2d');g.scale(3,3);
+ function edge(m,side){
+   const t=m*tau/1440,[x,y]=point(m),dx=141*Math.sin(t),dy=-78*Math.cos(2*t);
+   const w=side*3.35*Math.cos(t/2+.46)/Math.hypot(dx,dy);
+   return [x-dy*w,y+dx*w];
+ }
+ const wash=g.createLinearGradient(19,0,310,0);
+ wash.addColorStop(0,'#c0dcf5');wash.addColorStop(.5,'#ffe5bf');wash.addColorStop(1,'#ffbc76');
+ function ribbon(from,to){
+   g.beginPath();
+   for(let i=from;i<=to;i++)g.lineTo(...edge(i,1));
+   for(let i=to;i>=from;i--)g.lineTo(...edge(i,-1));
+   g.fillStyle=wash;g.globalAlpha=.16;g.fill();
+   for(const side of [-1,1]){
+     g.beginPath();
+     for(let i=from;i<=to;i++)g.lineTo(...edge(i,side));
+     g.globalAlpha=side===1 ? .94 : .62;g.lineWidth=side===1?1.55:.85;
+     g.strokeStyle=wash;g.stroke();
+   }
+   g.globalAlpha=1;
+ }
+ ribbon(0,1071);ribbon(1089,1440);
+ for(let i=0;i<24;i++){
+   if(i===18)continue;
+   const [x,y]=point(i*60);
+   g.beginPath();g.arc(x,y,i%3===0?1.95:1,0,tau);g.fillStyle='#fff3d9';g.fill();
+ }
+ function star(x,y,r){
+   g.beginPath();
+   for(let i=0;i<8;i++){
+     const a=i*tau/8,k=i%2 ? .26 : 1;
+     g.lineTo(x+r*k*Math.cos(a),y+r*k*Math.sin(a)*1.35);
+   }
+   g.closePath();g.fill();
+ }
+ g.fillStyle='#d3e9fb';g.beginPath();g.arc(83,51,9,0,tau);g.fill();
+ g.globalCompositeOperation='destination-out';g.beginPath();g.arc(87,48,8.6,0,tau);g.fill();g.globalCompositeOperation='source-over';
+ star(92,46,2.8);star(98,51,1.5);
+ // Echo the sea and setting sun in the masthead.
+ g.fillStyle='#ffb977';g.beginPath();g.arc(246,51,7.6,Math.PI,tau);g.fill();
+ g.strokeStyle='#ffe1af';g.lineWidth=1.35;g.lineCap='round';
+ for(const [i,w] of [13,8,4].entries()){
+   const y=53+i*3;g.beginPath();g.moveTo(246-w,y);g.bezierCurveTo(244,y-2,247,y+2,246+w,y);g.stroke();
+ }
+ const points=Array.from({length:1440},(_,m)=>point(m));
+ let minute=0,drag=null,frame=0;
+ const presets={dawn:340,day:800,dusk:1125,night:30};
+ function render(now,phase){
+   minute=previewMinute??presets[light.value]??(now.getHours()*60+now.getMinutes());
+   label.textContent=String(Math.floor(minute/60)).padStart(2,'0')+':'+String(minute%60).padStart(2,'0');
+   buttons.forEach((b,i)=>b.setAttribute('aria-current',String(['dawn','day','dusk','night'][i]===phase)));
+   ring.setAttribute('aria-valuenow',minute);ring.setAttribute('aria-valuetext',label.textContent);
+   c.clearRect(0,0,ring.width,ring.height);c.drawImage(band,0,0);c.save();c.scale(3,3);
+   const [x,y]=points[minute];
+   c.shadowColor=color(minute,1.2);c.shadowBlur=32;
+   c.fillStyle='#fff8df';c.beginPath();c.arc(x,y,7,0,tau);c.fill();
+   c.shadowBlur=0;c.strokeStyle='#462d2a88';c.lineWidth=1;c.stroke();
+   c.fillStyle=color(minute,.92);c.beginPath();c.arc(x,y,3.6,0,tau);c.fill();c.restore();
+ }
+ function seek(m){
+   previewMinute=wrap(Math.round(m));
+   cancelAnimationFrame(frame);frame=requestAnimationFrame(lightUp);
+ }
+ function move(e,start){
+   const box=ring.getBoundingClientRect(),x=(e.clientX-box.left)*330/box.width,y=(e.clientY-box.top)*102/box.height;
+   let best=Infinity,chosen=0;
+   // Once captured, follow the local arc even when both strands are under the finger.
+   const anchor=start?minute:drag.at;
+   for(let i=0;i<1440;i++){
+     const jump=Math.abs(delta(i,anchor));
+     if(!start&&jump>175)continue;
+     const [px,py]=points[i],score=(px-x)**2+(py-y)**2+(start ? .00004 : .0006)*jump*jump;
+     if(score<best){best=score;chosen=i}
+   }
+   if(start&&best>650)return;
+   drag={id:e.pointerId,at:chosen};seek(chosen);
+ }
+ ring.onpointerdown=e=>{
+   if(drag||e.button!==0)return;
+   move(e,true);if(drag)ring.setPointerCapture(e.pointerId);
+ };
+ ring.onpointermove=e=>{if(drag?.id===e.pointerId)move(e,false)};
+ ring.onpointerup=e=>{if(drag?.id===e.pointerId){move(e,false);drag=null}};
+ document.querySelector('#fold').onclick=e=>e.currentTarget.setAttribute('aria-expanded',String(!document.querySelector('#scrub').classList.toggle('folded')));
+ ring.onlostpointercapture=e=>{if(drag?.id===e.pointerId)drag=null};
+ ring.onkeydown=e=>{
+   const step=e.shiftKey?1:5;
+   const offset={ArrowLeft:-step,ArrowDown:-step,ArrowRight:step,ArrowUp:step,PageUp:60,PageDown:-60,Home:-minute,End:1439-minute}[e.key];
+   if(offset!==undefined){e.preventDefault();seek((previewMinute??minute)+offset)}
+ };
+ buttons.forEach(b=>b.onclick=()=>seek(+b.dataset.at));
+
+ document.querySelector('#resetSky').onclick=()=>{
+   light.value='auto';
+   light.dispatchEvent(new Event('change'));
+ };
+ return render;
+})();
+
 function lightUp(){
- const now=new Date(),h=now.getHours();
- const phase=light.value==='auto'?(h<5||h>=20?'night':h<8?'dawn':h<17?'day':'dusk'):light.value;
+ const now=new Date(), preview=previewMinute!==null;
+ if(preview)now.setHours(Math.floor(previewMinute/60),previewMinute%60,0,0);
+ const phase=harborLight(now,preview?'auto':light.value,preview);
  stage.dataset.light=phase;
- $('#clock').textContent=now.toTimeString().slice(0,5)+'  ·  '+({night:'深夜',day:'白昼',dawn:'清晨',dusk:'黄昏'})[phase]+'　点击场景里的物件，或从这里出发。';
+ drawTimeRing(now,phase);
+ $('#clock').textContent=$('#moment').textContent+'  ·  '+({night:'深夜',day:'白昼',dawn:'清晨',dusk:'黄昏'})[phase]+'　点击场景里的物件，或从这里出发。';
 }
-light.onchange=()=>{lightUp();saveList('light',[light.value],$('#clock'));lightUp()};
-lightUp();setInterval(lightUp,30000);
+light.onchange=()=>{
+ previewMinute=null;
+ saveList('light',[light.value],$('#clock'));
+ lightUp();
+};
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)lightUp()});
+window.addEventListener('pageshow',e=>{if(e.persisted)lightUp()});
+lightUp();setInterval(()=>{if(!document.hidden)lightUp()},15000);
 const places=sea.places;
 const chart=$('#chart'),pinForm=$('#pinForm');
 let position;

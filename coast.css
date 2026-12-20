@@ -1,10 +1,3 @@
-.stage{transition:filter 2s}
-.stage[data-light=night]{filter:brightness(.88) saturate(.94)}
-.stage[data-light=day]{filter:brightness(1.24) saturate(.91)}
-.stage[data-light=dawn]{filter:sepia(.15) brightness(1.11)}
-.stage:after{content:"";position:absolute;inset:0;pointer-events:none;transition:opacity 2s;opacity:0;background:linear-gradient(180deg,#8bbfff55,#ffdca421 63%,transparent)}
-.stage[data-light=day]:after{opacity:1}
-.stage[data-light=dawn]:after{opacity:.65;background:linear-gradient(#cd9db533,#f1906444 60%,transparent)}
 .branch{left:56%;width:42%;top:1%;height:19%;transform:rotate(-6deg)}
 .branch:after{content:"";position:absolute;top:89%;left:33%;width:46%;height:92%;transform:rotate(-14deg);border-radius:50%}
 .branch:hover,.branch:focus-visible{background:radial-gradient(#efbc7f33,transparent 68%)}
@@ -46,7 +39,7 @@ select,#map input,#throw textarea{background:#08172b;border:1px solid #ffffff38;
 #origin,#elapsed{color:#a6c0d9;font-size:14px}
 @media(max-width:450px){#paths button{font-size:14px}#paths small{margin-right:6px}.water svg{width:20px}footer button{gap:4px;letter-spacing:0}aside button{min-width:38px}nav{gap:3.5vw}#paths{gap:0 6px}}
 @media(max-width:355px){footer button{font-size:11px}aside{padding:0}nav{gap:3vw}nav button{font-size:14px}}
-@media(prefers-reduced-motion:reduce){.stage:after{transition:none}}
+
 
 #events img{max-width:100%;max-height:260px}#radio a[hidden]{display:none}footer button{max-width:45vw;overflow:hidden;white-space:nowrap}
 
@@ -66,3 +59,71 @@ dialog.zoomed[open]{width:100vw;max-width:100vw;height:100dvh;max-height:100dvh;
 .zoomed #enlarge{cursor:zoom-out}
 .zoomed #shot{height:calc(100dvh - 106px);max-height:none;background:none}
 @media(max-width:620px){#contactSheet:not([hidden]){grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}#album .tools button{font-size:13px}}
+
+#scrub{position:relative;isolation:isolate;pointer-events:auto;color:#fff3de;width:clamp(250px,22vw,326px);margin:clamp(8px,3vh,36px) 0 0 -9px;text-shadow:0 1px 4px #03152e,0 0 12px #031228}
+#scrub:before{content:"";position:absolute;inset:-30% -26%;z-index:-1;pointer-events:none;background:radial-gradient(ellipse,#021833ad 0%,#04173073 41%,transparent 70%);opacity:calc(.53 + .46 * var(--sunlight))}
+#scrub button{min-height:34px;padding:0 8px;font:13px "Songti SC",SimSun,serif;letter-spacing:.14em;text-shadow:inherit}
+#scrub .top,#scrub .hours{display:flex;align-items:center;justify-content:space-between}
+#scrub .top:has(#moment){height:34px}
+#moment{font:italic 19px Georgia,serif;letter-spacing:.07em}
+#resetSky{color:#ffe3bb}
+#fold:after{content:'';display:inline-block;width:5px;height:5px;border:solid currentColor;border-width:0 1px 1px 0;transform:translateY(-3px) rotate(45deg);margin-left:6px}
+#skyRing{display:block;width:100%;height:auto;cursor:grab;touch-action:none;filter:drop-shadow(0 1px 2px #081a35) drop-shadow(0 0 5px #ffd3ac40)}
+#skyRing:active{cursor:grabbing}
+#skyRing:focus-visible{outline:1px dotted #ffce94}
+#scrub .hours button{position:relative;min-width:48px}
+#scrub button:hover,#scrub button[aria-current=true]{color:#ffc28c}
+#scrub button[aria-current=true]:before{content:"";position:absolute;bottom:0;left:calc(50% - 3px);width:4px;height:4px;transform:rotate(45deg);background:#ffbb80;box-shadow:0 0 6px #fe995f}
+#scrub.folded{width:170px}
+#scrub.folded :is(.hours,#skyRing,#resetSky){display:none}
+#scrub.folded #fold:after{transform:rotate(-135deg)}
+@media(min-aspect-ratio:6/5) and (min-height:631px){
+ .intro{top:clamp(18svh,calc(45svh - 160px),28svh)}
+ .intro p{margin-bottom:2svh}
+ h1{font-size:clamp(58px,min(7vw,12svh),130px)}
+}
+@media(max-aspect-ratio:6/5){
+ .intro{top:12%}
+ #scrub{width:min(282px,76vw);margin-top:2svh}
+}
+@media(max-height:760px) and (orientation:portrait){
+ .intro{top:11%}
+ .intro h1{font-size:7.6svh}
+ #scrub{margin-top:5px;width:min(235px,72vw)}
+}
+@media(max-height:630px) and (orientation:landscape){
+ #scrub{position:fixed;left:40%;top:18%;width:min(210px,31vw);margin:0}
+}
+#scrub .top button{white-space:nowrap}
+@media(max-height:700px) and (min-aspect-ratio:6/5) and (min-height:631px){
+ #scrub{margin-top:8px;width:254px}
+}
+@media(max-height:760px) and (orientation:portrait) and (max-aspect-ratio:2/3){
+ #scrub{margin-top:0;width:222px}
+ #scrub .top:has(#moment),#scrub button{min-height:29px;height:29px}
+ #scrub button{letter-spacing:.05em;font-size:12px}
+ .intro .enter{min-height:36px}
+ .intro p{line-height:1.45;margin-bottom:4px}
+ .intro h1{margin:.08em 0 .14em}
+}
+@media(min-aspect-ratio:2/3) and (max-aspect-ratio:6/5) and (min-width:540px){
+ #scrub{position:fixed;left:53%;top:15%;width:min(40vw,275px);margin:0}
+ .intro h1{font-size:min(10vw,78px)}
+}
+@media(max-height:630px) and (orientation:landscape),(max-width:620px) and (min-aspect-ratio:2/3){
+ #scrub{width:clamp(187px,32vw,234px);left:clamp(220px,38vw,42vw);top:17%;position:fixed;margin:0}
+ #scrub button{font-size:12px;padding:0 3px;letter-spacing:.05em}
+ #moment{font-size:16px}
+ #scrub .hours button{min-width:40px}
+}
+@media(max-width:740px) and (orientation:landscape){
+ .intro{left:6%}
+ .intro p{font-size:13px}
+ #scrub{left:39%;width:31vw}
+ .intro .enter{font-size:13px}
+}
+@media(max-width:539px) and (orientation:portrait) and (min-aspect-ratio:2/3){
+ #scrub{position:relative;left:0;top:0;width:215px}
+ .intro{top:11%}
+ .intro h1{font-size:45px}
+}
