@@ -214,14 +214,6 @@ for(let i=0;i<9;i++){
 }
 $('.petals').append(petalFrag);
 const stage = $('.stage'), motion = $('#motion');
-const glintFrag=document.createDocumentFragment();
-const glintCount=matchMedia('(max-width: 900px)').matches?32:65;
-for(let n=0;n<glintCount;n++){
-  const sparkle=document.createElement('i');
-  sparkle.style.cssText='left:'+Math.random()*96+'%;top:'+Math.random()*94+'%;width:'+(Math.random()*2+.5)+'%;animation-delay:-'+Math.random()*6+'s;animation-duration:'+(2+Math.random()*4)+'s';
-  glintFrag.append(sparkle);
-}
-$('.glints').append(glintFrag);
 motion.onclick=()=>{
   const paused=$('main').classList.toggle('paused');
   motion.setAttribute('aria-pressed',String(!paused));
@@ -265,7 +257,7 @@ function playSea(){
   }
 }
 function callShip(){
-  if(document.hidden||!horn.paused)return;
+  if(document.hidden||!horn.paused||horn.muted)return;
   horn.currentTime=0;
   const attempt=horn.play();
   if(attempt&&typeof attempt.catch==='function')attempt.catch(()=>{});
@@ -300,7 +292,7 @@ function syncSea(){
   if(document.hidden){
     if(onPersistAudio)onPersistAudio(true);
     quiet();
-  }else if(listening&&!tide.muted&&tide.paused){
+  }else if(listening&&tide.paused){
     playSea();
   }
 }

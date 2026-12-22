@@ -25,18 +25,20 @@
 <link rel="icon" href="favicon-32.png" type="image/png" sizes="32x32">
 <link rel="apple-touch-icon" href="apple-touch-icon.png" sizes="180x180">
 <link rel="preload" as="image" href="sunset-core.webp">
-<link rel="stylesheet" href="home.css?v=coast4">
-<link rel="stylesheet" href="coast.css?v=coast4">
-<script defer src="daylight.js?v=coast4"></script>
+<link rel="stylesheet" href="home.css?v=field1">
+<link rel="stylesheet" href="coast.css?v=field1">
+<script defer src="daylight.js?v=field1"></script>
 <script defer src="nowhere/content.js"></script>
 <script defer src="nowhere/sound.js"></script>
 <script defer src="sea-data.js"></script>
-<script defer src="published.js?v=coast4"></script>
-<script defer src="home.js?v=coast4"></script>
-<script defer src="breeze.js?v=coast4"></script>
-<script defer src="coast.js?v=coast4"></script>
+<script defer src="published.js?v=field1"></script>
+<script defer src="home.js?v=field1"></script>
+<script defer src="breeze.js?v=field1"></script>
+<script defer src="coast.js?v=field1"></script>
 <noscript><style>.stage{background-image:url(harbor.webp)}</style></noscript>
-<meta property="og:url" content="https://wangjiahong678-hash.github.io/nowhere/"></head>
+<link rel="stylesheet" href="shore.css?v=field1">
+<script defer src="shore.js?v=field1"></script>
+<script defer src="swell.js"></script><meta property="og:url" content="https://wangjiahong678-hash.github.io/nowhere/"></head>
 <body>
 <main>
 <div class="stage">
@@ -45,8 +47,9 @@
   <canvas id="curtain" aria-hidden="true"></canvas>
   <button class="hotspot lighthouse" data-page="mail" title="给未来的自己写信" aria-label="灯塔信箱"></button>
   <canvas id="sailing" width="272" height="135" aria-hidden="true"></canvas>
+  <div class="meteor" aria-hidden="true"></div>
   <div class="beam" aria-hidden="true"></div>
-  <div class="glints" aria-hidden="true"></div>
+  <canvas id="swell" width="1400" height="184" aria-hidden="true"></canvas>
   <button class="liner" data-page="map" title="鸣笛，打开足迹地图" aria-label="游轮 · 足迹地图"></button>
   <button class="hotspot gate" data-page="album" aria-label="点击落日，打开影集"></button>
   <a class="hotspot machine" href="nowhere/index.html" aria-label="打开旧电脑，进入 Nowhere"></a>
@@ -108,10 +111,25 @@
 <p id="place" role="status"></p>
 <form id="pinForm" class="row"><input required maxlength="28" placeholder="地点名称" aria-label="地点名称"><select aria-label="足迹类型"><option>去过</option><option>想去</option></select><button>标在图上</button></form>
 <p class="hint">新标记只保存在本机。先点图选位置，再填地名。</p><div id="pins"></div></section>
-<section id="radio"><div class="record"></div><h3 id="song"></h3><p id="story"></p>
+<section id="radio"><div id="channels" aria-label="播放模式"><button id="liveMode" aria-pressed="true">随昼夜</button><button id="songsMode" aria-pressed="false">我的歌单</button></div>
+<div class="record"></div>
+<div id="livePanel"><h3 id="airTitle"></h3><p id="airDesc"></p><button id="airPlay">开始听海</button></div>
+<div id="songsPanel"><h3 id="song"></h3><p id="story"></p>
 <div class="row"><input id="seek" type="range" min="0" max="96" value="0" aria-label="播放进度"><span id="elapsed">0:00</span></div>
 <div class="tools"><button id="backSong">上一首</button><button id="listen">播放</button><button id="nextSong">下一首</button></div>
-<p class="hint">关掉窗口也能继续听。</p>
+</div>
+<div id="mixControls">
+<label>音乐<input type="range" min="0" max="100" id="scoreLevel" value="48"><output for="scoreLevel"></output></label>
+<label>环境<input type="range" min="0" max="100" id="coastLevel" value="38"><output for="coastLevel"></output></label>
+</div><details id="fieldNotes"><summary>海岸实录 · 声音来源</summary>
+<p>以下实录经节选、滤波、音量调整与转码，连续环境声做了循环衔接。点击曲名查看原件。</p>
+<ul>
+<li><a href="https://commons.wikimedia.org/wiki/File:Oceanwavescrushing.ogg" target="_blank" rel="noopener">丹麦海岸 · Oceanwavescrushing</a> / Luftrum · <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a></li>
+<li><a href="https://commons.wikimedia.org/wiki/File:Birdsong_morning_01.ogg" target="_blank" rel="noopener">晨鸟 · Birdsong morning 01</a> / Matutinho · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></li>
+<li><a href="https://commons.wikimedia.org/wiki/File:Western_Gull_Golden_Gate_National_Recreation_Area.ogg" target="_blank" rel="noopener">西美鸥 · Western Gull</a> / National Park Service · 公有领域</li>
+<li><a href="https://commons.wikimedia.org/wiki/File:Crickets_choir.ogg" target="_blank" rel="noopener">夜虫 · Crickets choir</a> / Serg Childed · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></li>
+</ul><p>各录音片段沿用以上许可。含晨鸟和虫鸣的试听混音按 <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a> 分享。</p></details>
+<p id="mixHint" class="hint" role="status">关掉窗口也能继续听。</p>
 <a class="enter" href="https://music.163.com/#/search/m/?s=Cafun%C3%A9%20Tek%20It" target="_blank" rel="noopener noreferrer">站外选曲 · Cafuné — Tek It ↗</a></section>
 <section id="bottles"><div class="print"></div><p id="paper"></p><div class="tools"><span id="origin"></span><button id="fish">再捞一只 ↻</button></div>
 <p class="hint" id="mode"></p><form id="throw"><textarea required maxlength="160" placeholder="写一句话，留给下一个靠岸的人。" aria-label="漂流瓶内容"></textarea><div class="tools"><button type="button" id="removeBottle">删除这只瓶子</button><button type="submit">投入海里</button></div></form><p id="sent" role="status"></p></section>

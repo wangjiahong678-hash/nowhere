@@ -1,0 +1,27 @@
+#channels{display:flex;justify-content:center;gap:26px}
+#channels button{min-height:42px;letter-spacing:.15em;color:#c7d2e2;border-bottom:1px solid transparent}
+#channels button[aria-pressed=true]{color:var(--amber);border-color:currentColor}
+#radio .record{width:clamp(72px,16svh,122px);height:auto;aspect-ratio:1}
+#radio:has(#liveMode[aria-pressed=true]) .record{background:radial-gradient(circle,#071324 3%,transparent 4%),url(sunset-core.webp) center 62%/100% auto;box-shadow:inset 0 0 0 27px #060d19dc,0 0 22px #ffa25b22}
+#radio #livePanel{text-align:center}
+#airDesc{font-size:14px;color:#d7dfec;line-height:1.6;margin:8px 0}
+#airPlay{color:#ffc597;letter-spacing:.15em;min-height:44px;padding:0 22px}
+#airPlay:before{content:'▷';margin-right:9px}
+.playing #airPlay:before{content:'Ⅱ'}
+#mixControls{margin-top:10px;border-top:1px solid #ffffff22;padding-top:10px}
+#mixControls label{display:grid;grid-template-columns:auto minmax(0,1fr) 44px;align-items:center;gap:15px;letter-spacing:.09em;font-size:14px}
+#mixControls input{width:100%;height:40px;accent-color:var(--amber);cursor:pointer}
+#mixControls output{font:14px Georgia;color:#ffe0bb;text-align:right}
+#radio .hint{margin:5px 0}
+@media(max-height:600px){#radio .record{display:none}#radio h3{margin-top:8px}}
+.meteor{position:absolute;pointer-events:none}.meteor{top:11%;left:51%;height:1px;width:8%;opacity:0;transform-origin:0 0;background:linear-gradient(90deg,#fff,transparent);filter:drop-shadow(0 0 3px #b4ddff);animation:fallingStar 67s linear 7s infinite}
+@keyframes fallingStar{0%,1.55%,100%{opacity:0}0%{transform:translate(0,0) rotate(-29deg) scaleX(.15)}.38%{opacity:var(--midnight,0)}1.55%{transform:translate(-14vw,7.76vw) rotate(-29deg) scaleX(1.4)}}
+@media(max-aspect-ratio:6/5){.meteor{top:36%;left:54%}}
+@media(prefers-reduced-motion:reduce){.meteor,.beacon-ripple{display:none}}
+
+#swell{position:absolute;pointer-events:none;left:0;top:63%;width:100%;height:22.6%;mask-image:linear-gradient(transparent,#000 5% 84%,transparent)}
+#fieldNotes{font-size:13px;line-height:1.7;color:#c1d2e1}
+#fieldNotes summary{cursor:pointer;padding:9px 0;letter-spacing:.1em;color:#ffd0a2}
+#fieldNotes ul{padding-left:18px;margin:6px 0}
+#fieldNotes a{text-decoration:underline;text-underline-offset:3px}
+#fieldNotes a:hover{color:var(--amber)}

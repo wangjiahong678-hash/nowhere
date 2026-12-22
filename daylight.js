@@ -50,6 +50,8 @@ const harborLight = (() => {
     root.classList.remove('fallback');
     root.classList.add('lit');
     previous = mix;
+    root.style.setProperty('--midnight',mix[0]);
+    canvas.lightMix=mix;
     canvas.dispatchEvent(new Event('paint'));
   }
   async function change(mix, instant) {

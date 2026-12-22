@@ -497,7 +497,7 @@ $('#throw').onsubmit=async e=>{
 function visit(page){
  if(page==='memory')remember();
  if(page==='bottles'){$('#sent').textContent='';shore()}
- if(page==='radio'){if(songs.length&&!tide.readyState)tide.preload='metadata';displaySong();updateTimeUI()}
+ if(page==='radio'){if(!$('#songsPanel').hidden&&songs.length&&!tide.readyState)tide.preload='metadata';displaySong();updateTimeUI()}
  if(page==='guide')lightUp();
 }
 wireNavigation();
