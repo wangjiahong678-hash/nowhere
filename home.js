@@ -80,7 +80,10 @@ function renderGrid(){
   const tiles=selection().map(([src,title],i)=>{
     const tile=document.createElement('button');
     const img=new Image();
-    img.alt='';img.loading='lazy';img.decoding='async';img.src=src;
+    img.alt='';img.loading='lazy';img.decoding='async';
+    const thumb=globalThis.SEA_THUMBS?.[src];
+    if(thumb)img.onerror=()=>{img.onerror=null;img.src=src};
+    img.src=thumb||src;
     tile.append(img,document.createTextNode(title));
     tile.setAttribute('aria-current',String(i===index));
     tile.onclick=()=>{index=i;setGrid(false);showPhoto();$('#enlarge').focus({preventScroll:true})};
@@ -94,7 +97,12 @@ function zoom(on){
   book.scrollTop=0;
 }
 $('#overview').onclick=()=>setGrid(sheet.hidden);
-$('#enlarge').onclick=()=>zoom(!book.classList.contains('zoomed'));
+let lastPhotoTouch=-Infinity;
+$('#enlarge').onclick=e=>{
+  // Touch is handled on release. Ignore its synthetic click, keeping keyboard activation.
+  if(e.detail && performance.now()-lastPhotoTouch<550)return;
+  zoom(!book.classList.contains('zoomed'));
+};
 book.oncancel=e=>{
   if(book.classList.contains('zoomed')){e.preventDefault();zoom(false)}
   else if(!sheet.hidden){e.preventDefault();setGrid(false)}
@@ -115,7 +123,7 @@ function showPhoto(offset=0){
   $('#shot').alt=title;
   $('figcaption h3').textContent=title;
   $('figcaption p').textContent=caption;
-  $('output').textContent=String(index+1).padStart(2,'0')+' / '+String(list.length).padStart(2,'0');
+  $('#photoCount').textContent=String(index+1).padStart(2,'0')+' / '+String(list.length).padStart(2,'0');
 }
 $('#favorite').onclick=()=>{
   const src=selection()[index][0];
@@ -162,11 +170,32 @@ book.onkeydown=e=>{
   if(e.key==='ArrowLeft') showPhoto(-1);
   if(e.key==='ArrowRight') showPhoto(1);
 };
-let start;
-$('#shot').ontouchstart=e=>{start=e.touches[0].clientX};
-$('#shot').ontouchend=e=>{
-  const delta=e.changedTouches[0].clientX-start;
-  if(Math.abs(delta)>45){e.preventDefault();showPhoto(delta<0?1:-1)}
+let swipe,dragged;
+const shot=$('#shot');
+shot.ontouchstart=e=>{
+  dragged=false;
+  swipe=e.touches.length===1?e.touches[0]:null;
+};
+shot.ontouchmove=e=>{
+  if(!swipe||e.touches.length!==1){swipe=null;return}
+  const t=e.touches[0];
+  if(Math.hypot(t.clientX-swipe.clientX,t.clientY-swipe.clientY)>9)dragged=true;
+};
+shot.ontouchcancel=()=>{swipe=null};
+shot.ontouchend=e=>{
+  const from=swipe;
+  swipe=null;
+  if(!from || e.touches.length) return;
+  const to=e.changedTouches[0], dx=to.clientX-from.clientX, dy=to.clientY-from.clientY;
+  lastPhotoTouch=performance.now();
+  if(e.cancelable)e.preventDefault();
+  if(!dragged && Math.hypot(dx,dy)<=9){
+    zoom(!book.classList.contains('zoomed'));
+    return;
+  }
+  if(Math.abs(dx)>45 && Math.abs(dx)>Math.abs(dy)*1.5){
+    showPhoto(dx<0?1:-1);
+  }
 };
 let timer;
 $('.cat').onclick=()=>{
@@ -186,7 +215,8 @@ for(let i=0;i<9;i++){
 $('.petals').append(petalFrag);
 const stage = $('.stage'), motion = $('#motion');
 const glintFrag=document.createDocumentFragment();
-for(let n=0;n<65;n++){
+const glintCount=matchMedia('(max-width: 900px)').matches?32:65;
+for(let n=0;n<glintCount;n++){
   const sparkle=document.createElement('i');
   sparkle.style.cssText='left:'+Math.random()*96+'%;top:'+Math.random()*94+'%;width:'+(Math.random()*2+.5)+'%;animation-delay:-'+Math.random()*6+'s;animation-duration:'+(2+Math.random()*4)+'s';
   glintFrag.append(sparkle);

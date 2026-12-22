@@ -38,7 +38,8 @@ function remember(){
 $('#again').onclick=remember;
 const light=$('#light');
 light.value=readList('light')[0]||'auto';
-if(!light.value) light.value='auto';
+if(!light.value||light.value==='preview') light.value='auto';
+const buttonsForTime=new Map([[340,'dawn'],[800,'day'],[1125,'dusk'],[30,'night']]);
 let previewMinute=null;
 const drawTimeRing=(()=>{
  const ring=document.querySelector('#skyRing'), c=ring.getContext('2d');
@@ -102,7 +103,7 @@ const drawTimeRing=(()=>{
  }
  const points=Array.from({length:1440},(_,m)=>point(m));
  let minute=0,drag=null,frame=0;
- const presets={dawn:340,day:800,dusk:1125,night:30};
+ const presets=Object.fromEntries([...buttonsForTime].map(([m,id])=>[id,m]));
  function render(now,phase){
    minute=previewMinute??presets[light.value]??(now.getHours()*60+now.getMinutes());
    label.textContent=String(Math.floor(minute/60)).padStart(2,'0')+':'+String(minute%60).padStart(2,'0');
@@ -161,6 +162,11 @@ function lightUp(){
  const phase=harborLight(now,preview?'auto':light.value,preview);
  stage.dataset.light=phase;
  drawTimeRing(now,phase);
+ if(preview){
+   const selected=buttonsForTime.get(previewMinute);
+   light.value=selected||'preview';
+   if(!selected)light.selectedOptions[0].textContent='时间环 · '+$('#moment').textContent;
+ }
  $('#clock').textContent=$('#moment').textContent+'  ·  '+({night:'深夜',day:'白昼',dawn:'清晨',dusk:'黄昏'})[phase]+'　点击场景里的物件，或从这里出发。';
 }
 light.onchange=()=>{

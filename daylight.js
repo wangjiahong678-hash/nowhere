@@ -6,6 +6,8 @@ const harborLight = (() => {
   const modes = ['night','dawn','day','dusk'];
   const windows = [[220,340],[385,575],[950,1125],[1150,1300]];
   const images = new Map();
+  const compact=matchMedia('(max-width: 900px)').matches || navigator.connection?.saveData;
+  const imagePrefix=compact?'small-':'sky-';
   let version = 0, frame, previous = null;
   function weights(now, mode) {
     const minutes = now.getHours()*60 + now.getMinutes() + now.getSeconds()/60;
@@ -27,7 +29,8 @@ const harborLight = (() => {
   function load(i) {
     if (!images.has(i)) {
       const img = new Image();
-      img.src = 'sky-'+modes[i]+'.webp';
+      img.fetchPriority='high';
+      img.src = imagePrefix+modes[i]+'.webp';
       images.set(i,{img, ready:img.decode().catch(error=>{images.delete(i);throw error})});
     }
     return images.get(i).ready;
@@ -44,6 +47,7 @@ const harborLight = (() => {
     const daylight = mix[1]*.85+mix[2];
     root.style.setProperty('--sunlight',daylight);
     root.style.setProperty('--beam',1-mix[2]*.95-mix[1]*.48);
+    root.classList.remove('fallback');
     root.classList.add('lit');
     previous = mix;
     canvas.dispatchEvent(new Event('paint'));
@@ -53,7 +57,10 @@ const harborLight = (() => {
     cancelAnimationFrame(frame);
     if (previous && mix.every((x,i)=>x===previous[i])) return;
     try { await Promise.all(mix.map((x,i)=>x>0 ? load(i) : null)); }
-    catch { return; } // Keep the last complete scene and retry on the next clock tick.
+    catch {
+      if (!previous && version===id) root.classList.add('fallback');
+      return;
+    }
     if (version!==id) return;
     const start = previous;
     if (instant || !start || mix.every((x,i)=>Math.abs(x-start[i]) < .01) || matchMedia('(prefers-reduced-motion: reduce)').matches || root.classList.contains('paused')) {
@@ -69,6 +76,10 @@ const harborLight = (() => {
     }
     frame=requestAnimationFrame(blend);
   }
+  // Start the visible scenes before the album, sound and other interactions initialize.
+  let saved;
+  try { saved=JSON.parse(localStorage.getItem('wenjuhai.light'))?.[0]; } catch {}
+  change(weights(new Date(),saved),true);
   return (now,mode,instant=false)=>{
     const mix = weights(now,mode);
     change(mix,instant);

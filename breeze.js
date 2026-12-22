@@ -19,13 +19,14 @@
     ship.drawImage(plate,x+240,y,32,h,240+offset,0,32-offset,h);
   }
   let frame=0, elapsed=0, previous=0;
+  let curtainVisible;
   function draw(now){
     frame=requestAnimationFrame(draw);
-    if(now-previous<1000/30)return;
+    if(now-previous<(curtainVisible?32:62))return;
     if(!dialog.open&&!main.classList.contains("paused")&&!document.hidden)elapsed+=Math.min(65,now-previous)/1000;
     previous=now;
     sail();
-    if(!panel.offsetWidth)return;
+    if(!curtainVisible)return;
     const w=panel.width,h=panel.height;
     for(let y=0;y<h;y+=2){
       const v=y/h;
@@ -46,8 +47,9 @@
     ctx.clearRect(0,0,panel.width,panel.height);
     ship.clearRect(0,0,sea.width,sea.height);
     if(!main.classList.contains('lit')||reduced.matches)return;
+    curtainVisible=panel.offsetWidth>0;
     previous=performance.now();
-    draw(previous+34);
+    draw(previous+65);
     if(dialog.open||document.hidden||main.classList.contains('paused'))cancelAnimationFrame(frame);
   }
   plate.addEventListener('paint',()=>{

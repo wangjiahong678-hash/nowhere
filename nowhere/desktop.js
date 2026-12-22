@@ -4,7 +4,7 @@ const apps = {
   guestbook:['留言板','Guestbook','guestbook.exe'], links:['友情链接','Links','links.url']
 };
 const extra = {note:'建站手记.txt',door:'System Message',crt:'Nowhere.exe',wallpaper:'wallpaper.png'};
-const mobile = matchMedia('(max-width:700px)');
+const mobile = matchMedia('(max-width:700px), (max-width:1024px) and (max-height:500px), (max-width:1024px) and (pointer:coarse)');
 const desk = document.querySelector('#desk'), menu = document.querySelector('#menu');
 const windows = new Map();
 const root = document.documentElement;
@@ -170,7 +170,21 @@ document.addEventListener('click',e=>{
   }
 });
 window.addEventListener('popstate',()=>{if(mobile.matches)mobileRoute()});
-mobile.addEventListener('change',()=>{if(mobile.matches)mobileRoute();else openWindow('home')});
+mobile.addEventListener('change',()=>{
+  const front=desk.querySelector('.win.front:not([hidden])');
+  const id=front?.dataset.app;
+  if(mobile.matches){
+    const route=id==='guestbook' && location.hash==='#guestbook/write' ? 'guestbook/write' : id;
+    history.replaceState(null,'',location.href.split('#')[0]+(route?'#'+route:''));
+    mobileRoute();
+  }else{
+    root.classList.remove('reading');
+    desk.querySelector('#icons').inert=false;
+    desk.querySelector('.world').inert=false;
+    if(id)raise(id);
+    boundWindows();
+  }
+});
 function boundWindows(){
   if(mobile.matches)return;
   for(const {win} of windows.values()){

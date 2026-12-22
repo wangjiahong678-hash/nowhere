@@ -78,7 +78,8 @@
   max-height: calc(100dvh - 52px);
   overflow-y: auto;
 }
-@media(max-width:700px) {
+@media (max-width:700px), (max-width:1024px) and (max-height:500px), (max-width:1024px) and (pointer:coarse) {
+  #menu .compact-scene-link{display:flex}
   .weather-tray span {position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
   .weather-control select {min-height:38px}
 }

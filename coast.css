@@ -127,3 +127,100 @@ dialog.zoomed[open]{width:100vw;max-width:100vw;height:100dvh;max-height:100dvh;
  .intro{top:11%}
  .intro h1{font-size:45px}
 }
+
+/* Keep finger targets clear of the scene and leave native vertical scrolling intact. */
+#shot{touch-action:pan-y pinch-zoom}
+dialog{overscroll-behavior:contain}
+@media (pointer:coarse){
+  #music,#motion,nav button,.tools button,#scrub button{touch-action:manipulation}
+  #motion,#music{min-width:44px;min-height:44px}
+  nav button{min-width:39px}
+  #scrub .hours button{min-height:40px}
+  #scrub .top button{min-height:38px}
+  #scrub .top:has(#moment){height:38px}
+  #album .tools{display:flex;flex-wrap:wrap;gap:2px 8px;justify-content:space-between}
+  #album .tools button{min-height:44px;padding:0 2px}
+  #album .controls button,.bar button{min-width:48px}
+  #album .controls{gap:24px}
+  .paper{padding-inline:clamp(12px,4vw,32px);padding-bottom:max(20px,env(safe-area-inset-bottom))}
+  #contactSheet button{font-size:14px}
+  dialog{max-height:calc(100dvh - 24px)}
+  #scrub button:active,nav button:active,.tools button:active{color:var(--amber)}
+  header{top:max(3%,env(safe-area-inset-top))}
+  footer,aside{bottom:max(1%,env(safe-area-inset-bottom))}
+}
+@media (max-width:400px){
+  nav{gap:2.5vw}
+  header{left:5%;right:5%}
+  #scrub .hours button,#scrub .top button{font-size:13px}
+  #album .tools button{font-size:12px}
+}
+@media (max-width:540px) and (max-height:750px){
+  main{min-height:560px}
+  .intro{top:11%}
+  .intro h1{font-size:clamp(37px,7svh,52px)}
+  .intro p{font-size:14px}
+  #scrub{width:min(221px,70vw);margin-top:0}
+  #scrub .top button,#scrub .hours button{min-height:34px}
+  #scrub .top:has(#moment){height:34px}
+  .intro .enter{min-height:33px}
+}
+@media(max-width:360px){
+  header svg{width:40px}
+  #music{padding-inline:5px}
+  footer button{gap:4px}
+  footer i{display:none}
+  #scrub button{letter-spacing:0}
+  #album .tools{gap:0 4px}
+}
+/* Keep the time ring to the left of the fixed sunset in shallow viewports. */
+@media (orientation:landscape) and (max-height:630px) {
+ main{min-height:310px}
+ header,.intro,footer{left:max(5vw,env(safe-area-inset-left))}
+ header{top:max(1%,env(safe-area-inset-top))}
+ #scrub{left:32vw;width:min(27vw,236px);top:max(56px,17svh)}
+ .intro .kicker{font-size:10px;letter-spacing:.28em;gap:9px}
+ .intro h1{font-size:min(11svh,6.2vw)}
+ .intro p{font-size:clamp(12px,1.7vw,15px);letter-spacing:.06em}
+ .intro .enter{gap:6px;font-size:13px}
+ .intro .enter span{margin-left:1px}
+ #scrub button{padding-inline:0;letter-spacing:0}
+ #scrub .hours button{min-width:23%}
+ #scrub.folded{width:min(160px,27vw)}
+ aside{right:max(3%,env(safe-area-inset-right))}
+}
+@media (orientation:landscape) and (max-width:670px){
+ #moment{font-size:14px;letter-spacing:0}
+ #scrub .top #resetSky{font-size:0;width:32px}
+ #scrub .top #resetSky:after{content:'↺';font-size:20px}
+ .intro .kicker:before{width:22px}
+ .intro .enter svg{display:none}
+}
+@media (max-width:360px) and (max-height:600px) and (orientation:portrait){
+ header{top:1%}
+ .intro{top:11.4%}
+ .intro .kicker{display:none}
+ .intro h1{font-size:36px;margin-top:0}
+ #scrub{width:200px}
+ #scrub button{padding-inline:5px}
+ #scrub .top:has(#moment){height:34px}
+ #moment{font-size:16px}
+}
+@media (prefers-reduced-motion:reduce){
+ .petals,.glints{display:none}
+}
+
+/* Keep the visible branch and beacon reachable beside the time controls. */
+@media (orientation:portrait) and (max-width:539px){
+ .branch{left:54%;top:7%;width:38%;height:18%}
+ .branch:after{left:55%;width:32%;top:80%}
+ .machine{height:19%}
+ .gate{height:51%}
+}
+@media (max-height:630px) and (orientation:landscape){
+ #scrub{top:max(46px,12svh)}
+ #scrub .hours button,#scrub .top button{min-height:34px}
+ #scrub .top:has(#moment){height:34px}
+ .lighthouse{top:51%;height:15%}
+}
+@media(max-width:360px) and (orientation:portrait){.branch{left:66%;width:28%;top:9%}.branch:after{left:24%}}
