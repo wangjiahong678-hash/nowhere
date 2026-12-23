@@ -23,7 +23,7 @@ const desktopSounds = (() => {
   function paint() {
     control.disabled = !AudioEngine;
     control.setAttribute('aria-pressed', String(enabled));
-    control.textContent = !AudioEngine ? '浏览器不支持音效' : enabled ? '音效：开' : muted ? '音效：关' : '音效：仅猫叫';
+    control.textContent = !AudioEngine ? '浏览器不支持音效' : enabled ? '音效：开' : muted ? '音效：关' : '音效：猫叫与开关机';
     control.title = enabled ? '点击关闭猫叫、窗口提示音与天气环境声' : '点击开启全部音效';
   }
   function stopWeather() {
@@ -70,6 +70,8 @@ const desktopSounds = (() => {
   // A rising nasal onset opens into a falling "ow". The three cats have different
   // registers, durations and vocal tract sizes, while sharing the same instrument.
   const catVoices = {
+    duskCat:{pitch:389,length:.79,size:.94,gain:.23,curve:[[0,.76],[.10,.88],[.27,1.25],[.39,1.29],[.56,1.21],[.76,.94],[1,.66]]},
+    cloudCat:{pitch:584,length:.47,size:1.16,gain:.18,curve:[[0,.89],[.12,1.15],[.4,1.27],[.6,1.18],[.85,1.04],[1,.94]]},
     orange: {pitch:435, length:.70, size:1, gain:.30},
     tuxedo: {pitch:515, length:.52, size:1.14, gain:.26},
     white:  {pitch:615, length:.43, size:1.23, gain:.20}
@@ -99,7 +101,14 @@ const desktopSounds = (() => {
           param.exponentialRampToValueAtTime(value * scale, t + beat * voice.length);
         }
       }
-      glide(osc.frequency,voice.pitch,[[0,.84],[.13,1.12],[.30,1.38],[.46,1.33],[.69,1.08],[1,.75]]);
+      if(voice.curve){
+        const levels=new Float32Array([0,1,.56,.29,.19,.11,.06,.04,.022,.013]);
+        osc.setPeriodicWave(audio.createPeriodicWave(new Float32Array(levels.length),levels));
+        const vibrato=audio.createOscillator(),depth=audio.createGain();
+        depth.gain.value=5;vibrato.frequency.value=8.3;
+        vibrato.connect(depth).connect(osc.detune);vibrato.start(t);vibrato.stop(end+.02);
+      }
+      glide(osc.frequency,voice.pitch*(voice.curve?.length ? .96+.08*Math.random() : 1),voice.curve || [[0,.84],[.13,1.12],[.30,1.38],[.46,1.33],[.69,1.08],[1,.75]]);
       glide(envelope.gain,voice.gain,[[0,.001],[.06,.45],[.16,.94],[.44,1],[.73,.65],[.90,.23],[1,.001]]);
       const formants = [];
       function vowelBand(q, level, curve) {
@@ -122,10 +131,10 @@ const desktopSounds = (() => {
       osc.start(t); osc.stop(end+.015);
     } catch { /* Cat animations remain available when audio is unavailable. */ }
   }
-  async function play(name) {
-    if (!enabled || !cues[name]) return;
+  async function play(name, powerCue=false) {
+    if ((!enabled && !powerCue) || !cues[name]) return;
     try {
-      if (!await unlock()) return;
+      if (!await unlock(powerCue)) return;
       const t = audio.currentTime;
       cues[name].forEach((frequency, i) => {
         const osc = audio.createOscillator(), gain = audio.createGain();

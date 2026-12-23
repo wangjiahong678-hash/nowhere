@@ -21,7 +21,7 @@ for(const [id,[name,en]] of Object.entries(apps)){
   const item=button(name);item.dataset.open=id;menu.append(item);
 }
 const wall=button('查看完整壁纸');wall.dataset.open='wallpaper';menu.append(wall);
-for(const [id,label] of [['crt','草地上的电脑'],['door','推开那扇门']]){
+for(const [id,label] of [['crt','草地上的电脑'],['door','推开那扇门 · 换天气或回海边']]){
   const item=button(label);item.dataset.open=id;
   if(!visitorContent.customWallpaper)item.className='compact-scene-link';
   menu.append(item);
@@ -31,7 +31,41 @@ desktopSounds.attach(sounds);
 const pause = button('');
 menu.append(pause);
 const homeLink=button('← 回到温橘海');
-homeLink.onclick=()=>location.assign('../index.html');
+let powerTimer=null,returning=false;
+function resetPower(){
+  clearTimeout(powerTimer);
+  powerTimer=null;returning=false;
+  root.classList.remove('power-off');
+}
+function leaveDesktop(){
+  if(returning)return;
+  returning=true;
+  clearTimeout(powerTimer);
+  powerTimer=setTimeout(resetPower,4000);
+  location.assign('../index.html');
+}
+function powerOff(){
+  if(powerTimer!==null){leaveDesktop();return}
+  toggleMenu(false);
+  desktopSounds.play('close',true);
+  const still=motionPaused||reducedMotion.matches;
+  if(!still)root.classList.add('power-off');
+  powerTimer=setTimeout(leaveDesktop,still?210:1260);
+}
+document.addEventListener('keydown',e=>{
+  if(powerTimer===null||returning)return;
+  e.preventDefault();e.stopImmediatePropagation();
+  if(e.key==='Escape')resetPower();
+  else if(e.key==='Enter'||e.key===' ')leaveDesktop();
+},true);
+document.addEventListener('click',e=>{
+  if(powerTimer===null)return;
+  e.preventDefault();e.stopImmediatePropagation();leaveDesktop();
+},true);
+window.addEventListener('pagehide',resetPower);
+window.addEventListener('pageshow',resetPower);
+homeLink.onclick=powerOff;
+
 menu.prepend(homeLink);
 function syncMotion(){
   const still = motionPaused || reducedMotion.matches;
@@ -162,11 +196,11 @@ document.addEventListener('click',e=>{
     wrap.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b===study)));return
   }
   const target=e.target.closest('[data-open]');if(target){navigate(target.dataset.open,target.getBoundingClientRect());return}
-  const choice=e.target.closest('[data-cross-door],[data-close]');
+  const choice=e.target.closest('[data-cross-door],[data-return-coast],[data-close]');
   if(choice){
     if(mobile.matches){history.replaceState(null,'',location.href.split('#')[0]);mobileRoute()}
     else hide('door',true);
-    if(choice.hasAttribute('data-cross-door'))document.dispatchEvent(new Event('nowhere:cross-door'));
+    if(choice.hasAttribute('data-return-coast'))powerOff();else if(choice.hasAttribute('data-cross-door'))document.dispatchEvent(new Event('nowhere:cross-door'));
   }
 });
 window.addEventListener('popstate',()=>{if(mobile.matches)mobileRoute()});

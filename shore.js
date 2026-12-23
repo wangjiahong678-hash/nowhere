@@ -62,7 +62,9 @@
   function fieldMix(){
     const [night,dawn,day,dusk]=mix;
     const enabled=(live?started:listening)&&!document.hidden&&+air.value>0;
-    const levels={waves:.72+.29*day+.12*dusk,birds:1.05*dawn,crickets:.12*night,gull:.21*day};
+    const season=document.querySelector('main').dataset.season;
+    const [bird,chirp,surf]=({spring:[1.1,.65,.95],summer:[.95,1.2,1],autumn:[.55,.45,1.04],winter:[.22,0,1.1]})[season]||[1,1,1];
+    const levels={waves:surf*(.72+.29*day+.12*dusk),birds:bird*1.05*dawn,crickets:chirp*.12*night,gull:.21*day};
     for(const [key,value] of Object.entries(levels)){
       if(enabled && value>.008)requestClip(key);
       const clip=clips.get(key);
@@ -145,6 +147,7 @@
     fieldMix();
   }
   lightCanvas.addEventListener('paint',updateSky);
+  document.addEventListener('coastseason',updateSky);
   function save(){writeStore('shore',{live,level:+level.value,air:+air.value})}
   function volumes(){
     const m=+level.value/100,a=+air.value/100;

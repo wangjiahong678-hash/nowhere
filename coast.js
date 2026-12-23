@@ -132,6 +132,7 @@ const drawTimeRing=(()=>{
      if(score<best){best=score;chosen=i}
    }
    if(start&&best>650)return;
+   if(!start)ring.dispatchEvent(new CustomEvent('ringstep',{detail:delta(chosen,anchor)}));
    drag={id:e.pointerId,at:chosen};seek(chosen);
  }
  ring.onpointerdown=e=>{
@@ -145,7 +146,9 @@ const drawTimeRing=(()=>{
  ring.onkeydown=e=>{
    const step=e.shiftKey?1:5;
    const offset={ArrowLeft:-step,ArrowDown:-step,ArrowRight:step,ArrowUp:step,PageUp:60,PageDown:-60,Home:-minute,End:1439-minute}[e.key];
-   if(offset!==undefined){e.preventDefault();seek((previewMinute??minute)+offset)}
+   if(offset!==undefined){
+     if(!['Home','End'].includes(e.key))ring.dispatchEvent(new CustomEvent('ringstep',{detail:offset}));
+     e.preventDefault();seek((previewMinute??minute)+offset)}
  };
  buttons.forEach(b=>b.onclick=()=>seek(+b.dataset.at));
 
@@ -156,10 +159,11 @@ const drawTimeRing=(()=>{
  return render;
 })();
 
-function lightUp(){
+function lightUp(easeBack=false){
  const now=new Date(), preview=previewMinute!==null;
  if(preview)now.setHours(Math.floor(previewMinute/60),previewMinute%60,0,0);
- const phase=harborLight(now,preview?'auto':light.value,preview);
+ const hiddenHour=document.querySelector('main').classList.contains('extra-hour');
+ const phase=harborLight(now,hiddenHour?'hour':preview?'auto':light.value,preview&&!hiddenHour&&easeBack!==true);
  stage.dataset.light=phase;
  drawTimeRing(now,phase);
  if(preview){

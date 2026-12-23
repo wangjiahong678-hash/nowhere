@@ -204,15 +204,7 @@ $('.cat').onclick=()=>{
   timer=setTimeout(()=>$('#meow').textContent='',2100);
   desktopSounds.meow('tuxedo');
 };
-const petalFrag=document.createDocumentFragment();
-for(let i=0;i<9;i++){
-  const petal=document.createElement('i');
-  petal.style.left=(56+(i*13)%40)+'%';
-  petal.style.animationDelay=(-1.67*i)+'s';
-  petal.style.animationDuration=(13+i%5)+'s';
-  petalFrag.append(petal);
-}
-$('.petals').append(petalFrag);
+
 const stage = $('.stage'), motion = $('#motion');
 motion.onclick=()=>{
   const paused=$('main').classList.toggle('paused');

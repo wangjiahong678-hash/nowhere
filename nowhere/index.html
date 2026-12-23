@@ -5,8 +5,8 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>Nowhere.net · 个人桌面</title>
   <link rel="icon" href="assets/Nowhere-icons/home.png">
-  <link rel="stylesheet" href="desktop.css?v=mobile4">
-  <link rel="stylesheet" href="weather.css?v=mobile4">
+  <link rel="stylesheet" href="desktop.css?v=coast15">
+  <link rel="stylesheet" href="weather.css?v=coast15">
   <link rel="stylesheet" href="props.css">
   <link rel="stylesheet" href="cats.css">
   <script defer src="content.js"></script>
@@ -14,15 +14,15 @@
   <script defer src="visitor-content.js"></script>
   <script defer src="guestbook-public.js"></script>
   <script defer src="guestbook.js"></script>
-  <script defer src="sound.js"></script>
-  <script defer src="desktop.js?v=mobile4"></script>
+  <script defer src="sound.js?v=coast15"></script>
+  <script defer src="desktop.js?v=coast15"></script>
   <script defer src="weather.js"></script>
   <script defer src="cats.js"></script>
   <script defer src="props.js"></script>
 </head>
 <body>
 <main id="desk">
-  <div class="world"><div class="cubes" aria-hidden="true"><img class="near" src="assets/scene/near.png" alt=""><img class="middle" src="assets/scene/middle.png" alt=""><img class="far" src="assets/scene/far.png" alt=""></div><button class="spot crt" title="点亮旧电脑" aria-label="点亮旧电脑" data-open="crt"></button><button class="spot door" title="推开草地上的门" aria-label="推开草地上的门" data-open="door"></button></div>
+  <div class="world"><div class="cubes" aria-hidden="true"><img class="near" src="assets/scene/near.png" alt=""><img class="middle" src="assets/scene/middle.png" alt=""><img class="far" src="assets/scene/far.png" alt=""></div><button class="spot crt" title="点亮旧电脑" aria-label="点亮旧电脑" data-open="crt"></button><button class="spot door" title="推开门，换个天气或回到温橘海" aria-label="推开门，换个天气或回到温橘海" data-open="door"></button></div>
   <header><span class="planet" aria-hidden="true"></span><div><h1>Nowhere.net</h1><small>你的个人角落 · A Personal Space on the Internet</small></div></header>
   <nav id="icons" aria-label="桌面图标"></nav><div id="windows"></div>
 </main>
@@ -71,7 +71,7 @@
     </form>
   </section>
 </template>
-<template id="door"><h2>你似乎曾经来过这里。</h2><p>要推开这扇门吗？</p><button data-cross-door>是</button> <button data-close>回到桌面</button></template>
+<template id="door"><h2>门外传来了海浪声。</h2><p>关机回海边，还是随便逛逛，随机换个天气？</p><div class="door-actions"><button data-return-coast>回到温橘海</button><button data-cross-door>随便逛逛</button><button data-close>留在桌面</button></div></template>
 <template id="crt"><div class="mini"><strong>Nowhere.net</strong><button data-open="random-about"><img src="assets/Nowhere-icons/about.png" alt="">了解本站的主人</button></div></template>
 <template id="wallpaper"><img class="photo" src="assets/landscape.webp" alt="Nowhere 完整横版壁纸"></template>
 <script defer src="player.js"></script>

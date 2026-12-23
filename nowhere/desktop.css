@@ -165,3 +165,29 @@ header>div{min-width:0}
   .shortcut{font-size:14px}
   .win .inside{padding:10px}
 }
+
+/* Collapse the live desktop into its last trace of phosphor. */
+html.power-off{background:#02050a!important;overflow:hidden}
+html.power-off body{transform-origin:50vw 50vh;animation:tubeOff 1.23s both!important;pointer-events:none}
+html.power-off::before,html.power-off::after{content:"";position:fixed;z-index:2147483646;inset:0;pointer-events:none}
+html.power-off::before{background:repeating-linear-gradient(transparent 0 2px,#05192c66 2px 3px),radial-gradient(ellipse,#bde8ff22,#00142399);animation:offShade 1.2s both}
+html.power-off::after{margin:auto;height:3px;width:92vw;border-radius:50%;background:#e6fcff;box-shadow:0 0 5px #83f8ff,0 0 13px #45c3ff,0 0 28px #6688ff;animation:lastLight 1.22s both}
+@keyframes tubeOff{
+ 0%{transform:none;filter:none}
+ 25%{transform:scale(.98,.96);filter:saturate(.42) brightness(.72)}
+ 47%{transform:scale(.94,.02);filter:saturate(.12) brightness(1.4)}
+ 53%,100%{transform:scale(.9,.001);opacity:0}
+}
+@keyframes offShade{0%,65%,100%{opacity:0}24%,42%{opacity:1}}
+@keyframes lastLight{
+ 0%,39%{opacity:0;transform:scale(1,2)}
+ 49%{opacity:1;transform:scale(1,1)}
+ 70%{opacity:1;transform:scale(.004,1.45)}
+ 79%{opacity:.8;transform:scale(.003,1.2)}
+ 96%,100%{opacity:0;transform:scale(.001,.1)}
+}
+html.power-off body{width:100vw;height:100vh;overflow:hidden}
+
+.door-actions{display:flex;flex-wrap:wrap;gap:8px}
+.door-actions button{min-height:36px;white-space:nowrap}
+@media(max-width:500px){.door-actions button{flex:1 1 100%;min-height:44px}}
