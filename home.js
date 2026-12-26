@@ -1,3 +1,4 @@
+globalThis.SEA_VARIANTS = {"harbor.webp": "harbor.avif", "dusk.webp": "dusk.avif", "media/beec1f3fcbeaa03e7315b57ba04647d5.webp": "media/beec1f3fcbeaa03e7315b57ba04647d5.avif", "media/c2066cbbd31c076ec39e5c54199aadd9.webp": "media/c2066cbbd31c076ec39e5c54199aadd9.avif", "media/8c03e275423982ddd076f7db9aac6a22.webp": "media/8c03e275423982ddd076f7db9aac6a22.avif", "media/694bcea1bdffbcdd4c201d2037ab4ffb.webp": "media/694bcea1bdffbcdd4c201d2037ab4ffb.avif", "media/967943c1e9bfbd2b485df5350441e065.webp": "media/967943c1e9bfbd2b485df5350441e065.avif"};
 const $ = selector => document.querySelector(selector);
 const book = $('dialog');
 const content = window.NOWHERE_CONTENT;
@@ -91,16 +92,99 @@ function renderGrid(){
   });
   sheet.replaceChildren(...tiles);
 }
+const viewer=$('#enlarge'), shot=$('#shot'), finePhoto=$('#finePhoto');
+const pointers=new Map();
+let scale=1, tx=0, ty=0, dragStart, moved=false, lastPhotoTouch=-Infinity;
+function positionPhoto(){
+  // Bound movement by the fitted photograph, excluding the empty margins.
+  const w=viewer.clientWidth,h=viewer.clientHeight;
+  const fit=Math.min(w/(shot.naturalWidth||1),h/(shot.naturalHeight||1));
+  const bottom=(h+fit*shot.naturalHeight)/2;
+  const room=scale===1 && shot.naturalHeight && h-bottom>135;
+  viewer.parentElement.classList.toggle('captionRoom',Boolean(room));
+  if(room)viewer.parentElement.style.setProperty('--pictureBottom',bottom+'px');
+  const bound=(n,size,space)=>Math.sign(n)*Math.min(Math.abs(n),Math.max(0,(size*fit*scale-space)/2));
+  tx=bound(tx,shot.naturalWidth,w);
+  ty=bound(ty,shot.naturalHeight,h);
+  shot.style.transform=scale===1?'':'translate('+tx+'px,'+ty+'px) scale('+scale+')';
+  viewer.classList.toggle('panning',scale>1);
+  $('#resetPhoto').textContent=Math.round(scale*100)+'%';
+  $('#smaller').disabled=scale<=1;
+  $('#larger').disabled=scale>=4;
+}
+function magnify(next,x=0,y=0){
+  const factor=Math.min(4,Math.max(1,next))/scale;
+  tx=x-(x-tx)*factor;
+  ty=y-(y-ty)*factor;
+  scale=Math.max(1,Math.min(4,next));
+  positionPhoto();
+}
+function resetLens(){
+  pointers.clear();
+  tx=ty=0;scale=1;
+  viewer.classList.remove('dragging');
+  positionPhoto();
+}
 function zoom(on){
   book.classList.toggle('zoomed',on);
-  $('#enlarge').setAttribute('aria-label',on?'还原照片':'放大照片');
+  viewer.setAttribute('aria-label',on?'还原照片':'放大照片');
+  if(!$('#album').hidden)$('#heading').textContent=on?shot.alt:'影集';
+  resetLens();
   book.scrollTop=0;
 }
+$('#leaveZoom').onclick=()=>{zoom(false);viewer.focus({preventScroll:true})};
+$('#smaller').onclick=()=>magnify(scale/1.5);
+$('#larger').onclick=()=>magnify(scale*1.5);
+$('#resetPhoto').onclick=resetLens;
+window.addEventListener('resize',()=>{if(book.classList.contains('zoomed'))positionPhoto()});
+viewer.addEventListener('wheel',e=>{
+  if(!book.classList.contains('zoomed')||e.ctrlKey)return;
+  e.preventDefault();
+  const r=viewer.getBoundingClientRect();
+  magnify(scale*Math.exp(-Math.sign(e.deltaY)*.15),e.clientX-r.left-r.width/2,e.clientY-r.top-r.height/2);
+},{passive:false});
+function span(){
+  const [a,b]=pointers.values();
+  return {x:(a.clientX+b.clientX)/2,y:(a.clientY+b.clientY)/2,d:Math.max(1,Math.hypot(a.clientX-b.clientX,a.clientY-b.clientY))};
+}
+viewer.onpointerdown=e=>{
+  if(!book.classList.contains('zoomed')||e.button!==0||pointers.size>=2)return;
+  viewer.setPointerCapture(e.pointerId);
+  pointers.set(e.pointerId,e);
+  if(pointers.size===1){dragStart=e;moved=false}
+  else moved=true;
+  viewer.classList.add('dragging');
+};
+viewer.onpointermove=e=>{
+  const last=pointers.get(e.pointerId);
+  if(!last)return;
+  const pinch=pointers.size===2?span():null;
+  pointers.set(e.pointerId,e);
+  if(pinch){
+    const now=span(), r=viewer.getBoundingClientRect();
+    tx+=now.x-pinch.x;ty+=now.y-pinch.y;
+    magnify(scale*now.d/pinch.d,now.x-r.left-r.width/2,now.y-r.top-r.height/2);
+  }else if(scale>1){
+    tx+=e.clientX-last.clientX;ty+=e.clientY-last.clientY;
+    positionPhoto();
+  }
+  if(dragStart&&Math.hypot(e.clientX-dragStart.clientX,e.clientY-dragStart.clientY)>8)moved=true;
+};
+viewer.onpointerup=viewer.onpointercancel=viewer.onlostpointercapture=e=>{
+  if(!pointers.delete(e.pointerId))return;
+  if(pointers.size){dragStart=null;return}
+  viewer.classList.remove('dragging');
+  if(moved||e.type!=='pointerup')lastPhotoTouch=performance.now();
+  if(e.type==='pointerup'&&scale===1&&dragStart){
+    const dx=e.clientX-dragStart.clientX,dy=e.clientY-dragStart.clientY;
+    if(Math.abs(dx)>45&&Math.abs(dx)>Math.abs(dy)*1.5){lastPhotoTouch=performance.now();showPhoto(dx<0?1:-1)}
+  }
+};
 $('#overview').onclick=()=>setGrid(sheet.hidden);
-let lastPhotoTouch=-Infinity;
 $('#enlarge').onclick=e=>{
   // Touch is handled on release. Ignore its synthetic click, keeping keyboard activation.
   if(e.detail && performance.now()-lastPhotoTouch<550)return;
+  if(scale>1){resetLens();return}
   zoom(!book.classList.contains('zoomed'));
 };
 book.oncancel=e=>{
@@ -120,8 +204,27 @@ function showPhoto(offset=0){
   $('#filter').setAttribute('aria-pressed',filtered);
   $('#albumStatus').textContent='';
   if(!sheet.hidden) renderGrid();
-  $('#shot').src=src;
-  $('#shot').alt=title;
+  if(shot.getAttribute('src')!==src){
+    resetLens();
+    const variant=globalThis.SEA_VARIANTS?.[src]||
+      (/^nowhere\/assets\/scene\/(field|cloudy|rain)\.webp$/.test(src)?src.replace('.webp','.avif'):'');
+    if(variant)finePhoto.srcset=variant;
+    else finePhoto.removeAttribute('srcset');
+    shot.onerror=()=>{
+      if(finePhoto.hasAttribute('srcset'))finePhoto.removeAttribute('srcset');
+      else {
+        viewer.style.removeProperty('--wash');
+        $('#albumStatus').textContent='这张照片暂时没有加载出来。';
+      }
+    };
+    shot.onload=()=>{
+      viewer.style.setProperty('--wash','url('+JSON.stringify(shot.currentSrc)+')');
+      if(book.classList.contains('zoomed'))positionPhoto();
+    };
+    shot.src=src;
+  }
+  shot.alt=title;
+  if(book.classList.contains('zoomed'))$('#heading').textContent=title;
   $('figcaption h3').textContent=title;
   $('figcaption p').textContent=caption;
   $('#photoCount').textContent=String(index+1).padStart(2,'0')+' / '+String(list.length).padStart(2,'0');
@@ -174,12 +277,17 @@ $('#close').onclick=()=>book.close();
 book.onclick=e=>{if(e.target===book)book.close()};
 book.onkeydown=e=>{
   if($('#album').hidden||!sheet.hidden) return;
+  if(book.classList.contains('zoomed')&&!e.ctrlKey&&!e.metaKey&&!e.altKey){
+    if(e.key==='+'||e.key==='=')magnify(scale*1.5);
+    if(e.key==='-')magnify(scale/1.5);
+    if(e.key==='0')resetLens();
+  }
   if(e.key==='ArrowLeft') showPhoto(-1);
   if(e.key==='ArrowRight') showPhoto(1);
 };
 let swipe,dragged;
-const shot=$('#shot');
 shot.ontouchstart=e=>{
+  if(book.classList.contains('zoomed')){swipe=null;return}
   dragged=false;
   swipe=e.touches.length===1?e.touches[0]:null;
 };

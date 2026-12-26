@@ -5,20 +5,20 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>Nowhere.net · 个人桌面</title>
   <link rel="icon" href="assets/Nowhere-icons/home.png">
-  <link rel="stylesheet" href="desktop.css?v=cats2">
+  <link rel="stylesheet" href="desktop.css?v=fine1">
   <link rel="stylesheet" href="weather.css?v=cats2">
   <link rel="stylesheet" href="props.css">
   <link rel="stylesheet" href="cats.css">
   <script defer src="content.js?v=leaves1"></script>
   <script defer src="postcards.js"></script>
-  <script defer src="visitor-content.js?v=cats2"></script>
+  <script defer src="visitor-content.js?v=fine1"></script>
   <script defer src="guestbook-public.js"></script>
   <script defer src="guestbook.js"></script>
   <script defer src="sound.js?v=cats3"></script>
-  <script defer src="desktop.js?v=cats2"></script>
-  <script defer src="weather.js"></script>
+  <script defer src="desktop.js?v=fine1"></script>
+  <script defer src="weather.js?v=fine1"></script>
   <script defer src="cats.js"></script>
-  <script defer src="props.js"></script>
+  <script defer src="props.js?v=fine1"></script>
 </head>
 <body>
 <main id="desk">
@@ -32,9 +32,9 @@
 <template id="home">
   <article class="mail-card" aria-label="来自 Nowhere 的明信片">
     <section class="mail-front" data-card-front>
-      <small class="home-caption">明信片正面</small>
+      <small class="home-caption"><span data-postcard-name></span><span lang="en">POST CARD</span></small>
       <div class="mail-photo">
-        <img src="assets/scene/postcard.webp" width="400" height="302" alt="草地上的旧电脑，屏幕映着蓝天，远处是高架桥">
+        <picture><source type="image/avif"><img width="400" height="302" alt="草地上的旧电脑，屏幕映着蓝天，远处是高架桥"></picture>
         <span class="mail-stamp"><span lang="en">Nowhere</span><strong data-card-weather>晴天</strong></span>
       </div>
       <h2 data-card-title>欢迎来到 Nowhere</h2>

@@ -158,6 +158,14 @@ function openWindow(id,source){
   win.querySelector('.min').onclick=()=>hide(id);win.querySelector('.close').onclick=()=>hide(id,true);
   win.querySelector('.mobileback').onclick=goBack;
   drag(win,win.querySelector('.bar'));raise(id);
+  if(id==='home'&&!mobile.matches){
+    // Leave a clear path from the icons to the computer on the lawn.
+    const icons=document.querySelector('#icons').getBoundingClientRect();
+    const limit=desk.clientWidth*.55;
+    win.style.left=Math.round(Math.max(icons.right+18,(icons.right+limit-win.offsetWidth)/2))+'px';
+    const belowBrand=document.querySelector('header').getBoundingClientRect().bottom+12;
+    win.style.top=Math.round(Math.max(belowBrand,(desk.clientHeight-win.offsetHeight)*.47+25))+'px';
+  }
   boundWindows();
   if(source&&!mobile.matches)trace(source,win.getBoundingClientRect());
   win.focus({preventScroll:true});

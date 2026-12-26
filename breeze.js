@@ -19,6 +19,7 @@
     }
     const offset=15*Math.cos(elapsed*Math.PI/38)-10;
     const x=736,y=508,h=sea.height;
+    ship.clearRect(0,0,sea.width,sea.height);
     ship.drawImage(plate,x,y,73,h,0,0,73+offset,h);
     ship.drawImage(plate,x+73,y,167,h,73+offset,0,167,h);
     ship.drawImage(plate,x+240,y,32,h,240+offset,0,32-offset,h);
@@ -33,6 +34,7 @@
     sail();
     if(!curtainVisible)return;
     const w=panel.width,h=panel.height;
+    ctx.clearRect(0,0,w,h);
     for(let y=0;y<h;y+=2){
       const v=y/h;
       const phase=elapsed*.89-v*4.2;

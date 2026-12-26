@@ -52,12 +52,10 @@ body:has(dialog[open]) .stage *,body:has(dialog[open]) .stage *::before{animatio
 #contactSheet img{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;border:1px solid #ffffff29;margin-bottom:6px}
 #contactSheet button:is(:hover,[aria-current=true]){color:var(--amber)}
 #contactSheet button:is(:hover,[aria-current=true]) img{border-color:var(--amber)}
-dialog.zoomed[open]{width:100vw;max-width:100vw;height:100dvh;max-height:100dvh;border:none;background:#030911}
-.zoomed .paper{padding:0 12px}
-.zoomed :is(.tools,figcaption,#albumStatus){display:none}
-.zoomed .bar{height:50px;margin:0;background:transparent;border:0}
-.zoomed #enlarge{cursor:zoom-out}
-.zoomed #shot{height:calc(100dvh - 106px);max-height:none;background:none}
+#lens,#leaveZoom{display:none}
+#enlarge picture{display:block}
+#album #enlarge:focus-visible{outline:1px solid var(--amber);outline-offset:3px}
+#album #enlarge:not(.panning) img{cursor:inherit}
 @media(max-width:620px){#contactSheet:not([hidden]){grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}#album .tools button{font-size:13px}}
 
 #scrub{position:relative;isolation:isolate;pointer-events:auto;color:#fff3de;width:clamp(250px,22vw,326px);margin:clamp(8px,3vh,36px) 0 0 -9px;text-shadow:0 1px 4px #03152e,0 0 12px #031228}
@@ -224,3 +222,77 @@ dialog{overscroll-behavior:contain}
  .lighthouse{top:51%;height:15%}
 }
 @media(max-width:360px) and (orientation:portrait){.branch{left:66%;width:28%;top:9%}.branch:after{left:24%}}
+
+/* The photograph owns the whole viewport. Reserve space for controls instead
+   of estimating their height or covering the edges of the artwork. */
+dialog[open].zoomed:has(#album:not([hidden])){
+  width:100%;height:100%;height:100dvh;max-width:none;max-height:none;
+  background:radial-gradient(ellipse at center,#11233b,#030b17 85%);
+  border:none;border-radius:0;margin:0;overflow:hidden;
+}
+.zoomed .paper{
+  height:100%;display:grid;grid-template-rows:auto minmax(0,1fr);
+  padding:env(safe-area-inset-top,0) env(safe-area-inset-right,0) env(safe-area-inset-bottom,0) env(safe-area-inset-left,0)
+}
+.zoomed .bar{position:static;display:flex;gap:0;align-items:center;background:none;border:0;margin:0;padding:0 clamp(2px,1.5vw,28px)}
+.zoomed .bar button{display:block;min-width:44px;height:48px;color:var(--ink);font:24px Georgia,serif}
+.zoomed #leaveZoom{display:block;font-size:32px}
+.zoomed #lens{display:flex;align-items:center;margin-left:auto}
+.zoomed #resetPhoto{font:14px Georgia,serif;min-width:49px;color:var(--amber);letter-spacing:.04em}
+.zoomed #close{margin-left:clamp(0px,2vw,26px)}
+.zoomed .bar button:disabled{opacity:.35;cursor:default}
+.zoomed .bar button:enabled:hover{color:var(--amber)}
+.zoomed h2{font-size:clamp(14px,1.2vw,18px);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;margin:0;min-width:0;letter-spacing:.06em}
+dialog.zoomed #album{display:grid;grid-template-rows:minmax(0,1fr) auto;min-height:0}
+dialog.zoomed #album :is(.tools,figcaption){display:none}
+.zoomed #albumStatus{position:absolute;top:45%;left:0;width:100%;text-align:center;pointer-events:none}
+.zoomed figure{min-height:0;position:relative}
+.zoomed #enlarge,.zoomed #enlarge picture,.zoomed #shot{height:100%;width:100%;max-height:none;background:none;touch-action:none;user-select:none;-webkit-user-select:none}
+.zoomed #enlarge{overflow:hidden;cursor:zoom-out;position:relative;-webkit-tap-highlight-color:transparent}
+.zoomed #enlarge.panning{cursor:grab}
+.zoomed #enlarge.panning.dragging{cursor:grabbing}
+.zoomed #shot{object-fit:contain;transform-origin:center}
+.zoomed #album .controls{gap:22px;min-height:48px}
+.zoomed .controls button{height:48px;min-width:50px}
+.zoomed #photoCount{color:var(--ink);font-variant-numeric:lining-nums tabular-nums;letter-spacing:.13em}
+.zoomed #album #enlarge:focus-visible{outline-offset:-3px}
+.zoomed #enlarge:before{
+  content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
+  background:var(--wash) center/cover;filter:blur(38px);opacity:.16
+}
+.zoomed #enlarge{isolation:isolate}
+.zoomed #album figure.captionRoom figcaption{
+  display:block;position:absolute;top:calc(var(--pictureBottom) + 26px);left:8%;right:8%;text-align:center;
+  pointer-events:none;color:#f5e9d6;opacity:.9
+}
+.zoomed .captionRoom figcaption h3{display:none}
+.zoomed .captionRoom figcaption p{font-size:14px;line-height:1.9;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden;line-break:strict;text-wrap:pretty}
+@media(max-height:500px){
+  .zoomed .bar button,.zoomed .controls button,.zoomed #album .controls{height:40px;min-height:40px}
+}
+@media(max-width:420px){
+  .zoomed .bar{padding:0}
+  .zoomed #close{margin:0}
+  .zoomed #resetPhoto{font-size:13px;min-width:42px}
+}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){
+  #contactSheet img{transition:transform .25s ease,border-color .25s}
+  #contactSheet button:hover img{transform:translateY(-2px)}
+}
+@media(max-aspect-ratio:6/5){
+  #scrub:before{opacity:.14;inset:-15% -18%}
+  #scrub{text-shadow:0 1px 5px #041932a8}
+  #scrub button[aria-current=true]{text-shadow:0 1px 4px #141322}
+}
+#moment,#photoCount{font-variant-numeric:lining-nums tabular-nums}
+@media(min-aspect-ratio:6/5) and (max-aspect-ratio:3/2) and (min-height:631px){
+  #scrub{width:clamp(201px,21.5vw,268px)}
+  #scrub button{padding-inline:4px;letter-spacing:.06em}
+  #scrub .hours button{min-width:42px}
+  #moment{font-size:17px}
+}
+@media(hover:hover){
+  nav button{position:relative}
+  nav button:after{content:'';position:absolute;left:48%;right:52%;height:1px;bottom:3px;background:var(--amber);transition:left .28s,right .28s}
+  nav button:hover:after,nav button:focus-visible:after{left:10%;right:12%}
+}

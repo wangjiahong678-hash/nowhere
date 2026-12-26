@@ -25,20 +25,20 @@
 <link rel="icon" href="favicon-32.png" type="image/png" sizes="32x32">
 <link rel="apple-touch-icon" href="apple-touch-icon.png" sizes="180x180">
 <link rel="preload" as="image" href="sunset-core.webp">
-<link rel="stylesheet" href="home.css?v=cats2">
-<link rel="stylesheet" href="coast.css?v=cats2">
-<script defer src="daylight.js?v=cats2"></script>
+<link rel="stylesheet" href="home.css?v=fine1">
+<link rel="stylesheet" href="coast.css?v=fine1">
+<script defer src="daylight.js?v=fine1"></script>
 <script defer src="nowhere/content.js?v=cats2"></script>
 <script defer src="nowhere/sound.js?v=cats3"></script>
 <script defer src="sea-data.js?v=radio7"></script>
-<script defer src="published.js?v=cats2"></script>
-<script defer src="home.js?v=radio7"></script>
-<script defer src="breeze.js?v=cats2"></script>
+<script defer src="published.js?v=fine1"></script>
+<script defer src="home.js?v=fine1"></script>
+<script defer src="breeze.js?v=fine1"></script>
 <script defer src="coast.js?v=radio7"></script>
 <noscript><style>.stage{background-image:url(harbor.webp)}</style></noscript>
 <link rel="stylesheet" href="shore.css?v=radio7">
 <script defer src="shore.js?v=radio8"></script>
-<script defer src="swell.js"></script><link rel="stylesheet" href="seasons.css?v=cats2">
+<script defer src="swell.js"></script><link rel="stylesheet" href="seasons.css?v=fine1">
 <script defer src="seasons.js?v=cats2"></script>
 <meta property="og:url" content="https://wangjiahong678-hash.github.io/nowhere/"></head>
 <body>
@@ -133,12 +133,21 @@
 </main>
 <dialog aria-labelledby="heading">
 <div class="paper">
-<div class="bar"><h2 id="heading"></h2><button id="close" aria-label="关闭">×</button></div>
+<div class="bar">
+  <button id="leaveZoom" aria-label="返回影集" title="返回影集">‹</button>
+  <h2 id="heading"></h2>
+  <div id="lens" role="group" aria-label="照片缩放">
+    <button id="smaller" aria-label="缩小" title="缩小 (−)">−</button>
+    <button id="resetPhoto" aria-label="适应屏幕" title="适应屏幕 (0)">100%</button>
+    <button id="larger" aria-label="放大" title="放大 (+)">+</button>
+  </div>
+  <button id="close" aria-label="关闭">×</button>
+</div>
 <section id="album">
 <div class="tools"><button id="favorite" aria-pressed="false">♡ 收藏</button><button id="overview" aria-expanded="false" aria-controls="contactSheet">▦　全部照片</button><button id="filter" aria-pressed="false">只看收藏</button></div>
 <p id="albumStatus" role="status"></p>
 <div id="contactSheet" hidden></div>
-<figure><button id="enlarge" aria-label="放大照片"><img id="shot" alt="" decoding="async"></button><figcaption><h3></h3><p></p></figcaption></figure>
+<figure><button id="enlarge" aria-label="放大照片"><picture><source id="finePhoto" type="image/avif"><img id="shot" alt="" decoding="async" draggable="false"></picture></button><figcaption><h3></h3><p></p></figcaption></figure>
 <div class="controls"><button id="prev" aria-label="上一张">←</button><output id="photoCount" aria-live="polite"></output><button id="next" aria-label="下一张">→</button></div>
 </section>
 <section id="guide"><p class="hint" id="clock"></p><button id="shelf" hidden>翻开记忆册　↗</button><div id="seasonPicker" role="group" aria-label="选择季节">

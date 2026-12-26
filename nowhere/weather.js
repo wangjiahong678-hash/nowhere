@@ -51,13 +51,22 @@
       plate.alt = '';
       plate.className = 'weather-plate';
       plate.dataset.scene = mode;
-      plate.src = 'assets/scene/' + mode + '.webp';
+      const path = 'assets/scene/' + mode;
+      plate.src = path + (mode === 'cloudy' || mode === 'rain' ? '.avif' : '.webp');
+      plate.ready = plate.decode().catch(async error => {
+        if (!plate.src.endsWith('.avif')) throw error;
+        plate.src = path + '.webp';
+        await plate.decode();
+      });
       plates.set(mode, plate);
       world.prepend(plate);
     }
     const plate = plates.get(mode);
     if (plate) {
-      try { await plate.decode() } catch { return }
+      try { await plate.ready } catch {
+        if(plates.get(mode)===plate){plate.remove();plates.delete(mode)}
+        return;
+      }
     }
     if (weather !== mode) return;
     for (const layer of plates.values()) layer.classList.toggle('visible', layer === plate);

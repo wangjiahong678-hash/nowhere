@@ -66,7 +66,7 @@ main:not([data-season]):not(.extra-hour) #seasonAir,#seasonSettings[hidden]{disp
 #returnHour{position:absolute;top:6%;right:5%;padding:10px 15px;min-height:44px;color:#fff2cf;background:transparent;border:0;letter-spacing:.16em;text-shadow:0 1px 6px #000,0 1px 12px #000;z-index:3}
 main.extra-hour :is(.haze,.lightBleed,.tidelight,.water){display:none}
 .lit .stage .sunset{opacity:clamp(0,calc(1 - 6 * var(--golden,0)),1)}
-main:is(.extra-hour,.leaving){background:linear-gradient(160deg,rgb(167 76 61 / var(--golden)),rgb(230 129 82 / var(--golden)) 44%,rgb(255 176 91 / var(--golden)) 80%),linear-gradient(155deg,rgb(51 95 141 / var(--sunlight)),rgb(109 166 201 / var(--sunlight))),linear-gradient(155deg,#071326,#1c3454)}
+main:is(.extra-hour,.leaving){background:linear-gradient(153deg,var(--skyTop,#071326),var(--skyMid,#0d1c33) 46%,var(--skyLow,#091829) 79%)}
 main.extra-hour .stage:after{
  opacity:1;
  background:linear-gradient(transparent 80%,#36100850)

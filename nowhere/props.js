@@ -5,7 +5,17 @@
   const sceneWidth = 1672;
   const sceneHeight = 941;
   const base = new Image();
-  base.src = 'assets/scene/field.webp';
+  // Share the desktop texture with the animated can. A broken AVIF response
+  // also needs a fallback, even if image-set reports format support.
+  const standard='assets/scene/field.webp';
+  base.onerror=()=>{
+    base.onerror=null;
+    if(base.src.endsWith('.avif')){
+      world.style.backgroundImage='url("'+standard+'")';
+      base.src=standard;
+    }
+  };
+  base.src=getComputedStyle(world).backgroundImage.includes('field.avif')?'assets/scene/field.avif':standard;
   const reduce = matchMedia('(prefers-reduced-motion: reduce)');
 
   function place(node, x, y, width, height) {

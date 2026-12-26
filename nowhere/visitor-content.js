@@ -162,8 +162,14 @@ const visitorContent = (() => {
     const season = design.season;
     const fallback = seasonCards.card([], season);
     const photo = content.querySelector('.mail-photo img');
-    photo.src = imagePath(design.image) || fallback.image;
+    const src = imagePath(design.image) || fallback.image;
+    const fine = content.querySelector('.mail-photo source');
+    if (/^assets\/scene\/(field|cloudy|rain)\.webp$/.test(src)) fine.srcset = src.replace('.webp','.avif');
+    else fine.removeAttribute('srcset');
+    photo.onerror = () => {photo.onerror=null;fine.removeAttribute('srcset')};
+    photo.src = src;
     photo.alt = seasonCards.names[season] + '明信片 · ' + design.title;
+    content.querySelector('[data-postcard-name]').textContent = design.title || seasonCards.names[season]+'明信片';
     content.querySelector('[data-card-season]').textContent = design.title;
     const lines = seasonCards.lines(str(design.text).trim() || fallback.text);
     const pool = lines.length > 1 ? lines.filter(line => line !== previousLine) : lines;
