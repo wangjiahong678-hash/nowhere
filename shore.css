@@ -4,7 +4,6 @@
 #channels button{min-height:42px;letter-spacing:.15em;color:#c7d2e2;border-bottom:1px solid transparent}
 #channels button[aria-pressed=true]{color:var(--amber);border-color:currentColor}
 #radio .record{width:clamp(72px,16svh,122px);height:auto;aspect-ratio:1}
-#radio:has(#liveMode[aria-pressed=true]) .record{background:radial-gradient(circle,#071324 3%,transparent 4%),url(sunset-core.webp) center 62%/100% auto;box-shadow:inset 0 0 0 27px #060d19dc,0 0 22px #ffa25b22}
 #radio #livePanel{text-align:center}
 #airDesc{font-size:14px;color:#d7dfec;line-height:1.6;margin:8px 0}
 #airPlay{color:#ffc597;letter-spacing:.15em;min-height:44px;padding:0 22px}
@@ -27,3 +26,72 @@
 #fieldNotes ul{padding-left:18px;margin:6px 0}
 #fieldNotes a{text-decoration:underline;text-underline-offset:3px}
 #fieldNotes a:hover{color:var(--amber)}
+.liner{touch-action:manipulation;user-select:none;-webkit-tap-highlight-color:transparent}
+dialog:has(#radio:not([hidden])){width:min(93%,596px);background:linear-gradient(155deg,#142d44,#091827 77%);border-color:#dbc8a454;box-shadow:0 20px 85px #030c19a3}
+dialog:has(#radio:not([hidden])) .bar{margin-bottom:10px;background:#132b41;z-index:3}
+dialog:has(#radio:not([hidden])) .bar h2::after{content:"WEN JU HAI   /   RADIO";font:10px Georgia;letter-spacing:.18em;margin-left:17px;color:#f2c99c}
+#radio [hidden]{display:none!important}
+#radio #channels{margin:0 0 16px;gap:34px;font-size:15px}
+#radio{--scape:url(small-dusk.webp);--sun:#ffbf87;--quiet:#b7c8d5}
+#radio[data-sky=night],#radio[data-cover=lantern]:has(#songsMode[aria-pressed=true]){--scape:url(small-night.webp)}
+#radio[data-sky=dawn]{--scape:url(small-dawn.webp)}
+#radio[data-sky=day]{--scape:url(small-day.webp)}
+#radio[data-cover=tide]:has(#songsMode[aria-pressed=true]){--scape:url(small-dawn.webp)}
+.turntable{display:grid;position:relative;isolation:isolate;grid-template-columns:37% minmax(0,1fr);align-items:center;gap:5%;padding:20px 5%;min-height:196px;border:1px solid #f9dcb52b;background:#0d1d31;overflow:hidden}
+.turntable:before{content:'';position:absolute;inset:0;background:linear-gradient(90deg,#08142330,#081828e6 54%,#081828eb),var(--scape) center 65%/cover;z-index:-1}
+.sleeve{position:relative}
+#radio .sleeve .record{width:100%;display:block;margin:0;box-shadow:0 8px 16px #0209149c,inset 0 0 0 1px #d3e4ff4a;background:repeating-radial-gradient(#0000 0 2px,#8296a620 2.5px 3px),conic-gradient(from 30deg,#060d15,#33404b 14%,#040d1b 25%,#111d29 45%,#040a12 56%,#3c454f 68%,#050c13 80%,#060d15);animation:spin 20s linear infinite paused}
+#radio.playing .sleeve .record{animation-play-state:running}
+#radio .record:before{content:'';position:absolute;inset:26%;border-radius:50%;background:radial-gradient(circle,#071426 0 5%,#e7cf9a 6% 7%,transparent 8%),var(--scape) 69% 57%/auto 140%;box-shadow:0 0 0 1px #efc69299,0 0 0 6px #030b15}
+#radio .record{position:relative}
+#radio .turntable :is(#livePanel,#songsPanel,h3){text-align:left}
+#radio .turntable small{font-size:12px;letter-spacing:.14em;color:#ffcf9e;white-space:pre}
+#radio .turntable h3{font-size:clamp(20px,4vw,26px);letter-spacing:.1em;margin:7px 0;overflow-wrap:anywhere}
+#radio .turntable p{font-size:14px;line-height:1.65;color:#d6e2eb;margin:0 0 9px;overflow-wrap:anywhere}
+#radio .transport{display:flex;gap:5px;align-items:center}
+.transport button{min-width:40px;min-height:42px}
+.transport svg{width:17px;fill:currentColor;vertical-align:middle}
+#radio :is(#airPlay,#listen){color:#ffdbb1;border:1px solid #f2bd8588;border-radius:24px;font-size:14px;letter-spacing:.1em;min-height:38px;padding:0 17px;background:#152437bb}
+#radio :is(#airPlay,#listen):hover{background:#6b4738}
+#listen:before{content:'▷';margin-right:6px}
+.playing #listen:before{content:'Ⅱ'}
+.progressRow,#trackList button{display:grid;align-items:center;grid-template-columns:36px minmax(0,1fr) 36px;gap:10px}
+.progressRow{font:14px Georgia;color:var(--quiet);margin:6px 0}
+#songDuration,#trackList time{text-align:right}
+#trackList button{width:100%;border-top:1px solid #e8eff514;min-height:44px;text-align:left;font-size:15px;color:#cfdeeb}
+#trackList button[aria-current=true],#trackList button:hover,.transport button:hover{color:var(--sun)}
+#trackList time,#trackList small{font:13px Georgia}
+#trackList span{overflow-wrap:anywhere}
+#radio #mixControls{padding:12px 0 8px;margin-top:12px;border-block:1px solid #e8eff526}
+#radio input[type=range]{appearance:none;background:none;cursor:pointer;min-width:0;width:100%;margin:0;height:36px;touch-action:pan-y}
+#radio input[type=range]::-webkit-slider-runnable-track{height:3px;background:linear-gradient(to right,#f9bf87 var(--fill,0%),#425567 var(--fill,0%));border-radius:4px}
+#radio input[type=range]::-webkit-slider-thumb{appearance:none;border-radius:50%;width:12px;height:12px;background:#ffe1be;margin-top:-4.5px;box-shadow:0 0 8px #ffbe7a55}
+#radio input[type=range]::-moz-range-track{height:3px;background:#425567}
+#radio input[type=range]::-moz-range-progress{height:3px;background:#f9bf87}
+#radio input[type=range]::-moz-range-thumb{background:#ffe1be;border:0}
+#radio #mixControls output{color:#ffcf9e}
+#radio #mixHint,#radio .enter,#radio #fieldNotes{font-size:13px}
+#radio #mixHint{margin:8px 0 0;color:var(--quiet)}
+#radio .enter{min-height:38px;color:#cfdeeb;border:0}
+#radio #fieldNotes{margin-top:4px}
+@media(max-width:520px){
+ dialog:has(#radio:not([hidden])) .paper{padding:0 15px 12px}
+ #radio .turntable{grid-template-columns:31% minmax(0,1fr);padding:16px 4%;min-height:160px}
+ #radio .turntable p{font-size:13px;line-height:1.55}
+ #radio .transport{gap:1px}
+ #radio #listen{padding:0 10px}
+ #radio .transport button{min-width:36px}
+ #radio #channels{margin-bottom:10px}
+ dialog:has(#radio:not([hidden])) .bar h2:after{font-size:9px;letter-spacing:.1em;margin-left:10px}
+}
+@media(max-width:355px){#radio .turntable{grid-template-columns:25% minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){#radio .sleeve .record{animation:none}}
+#trackList [aria-current=true] small::before{content:"";display:inline-block;width:5px;height:5px;border-radius:50%;background:var(--sun);margin:0 6px 2px 0}
+#radio .sleeve .record{animation-play-state:paused}
+@media(max-height:780px){
+ #radio #channels{margin-bottom:9px}
+ #radio .turntable{padding-block:12px;min-height:150px}
+ #radio .sleeve{max-width:140px}
+ #radio #mixControls{padding:6px 0;margin-top:5px}
+ #radio input[type=range]{height:32px}
+}

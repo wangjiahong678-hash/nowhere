@@ -147,10 +147,13 @@ $('#filter').onclick=()=>{
   showPhoto();
 };
 function wireNavigation(){
-for(const button of document.querySelectorAll('[data-page]')){
-  button.onclick=()=>{
+  for(const button of document.querySelectorAll('[data-page]')){
+    if(button!==liner)button.onclick=()=>openPage(button);
+  }
+}
+function openPage(button,silent=false){
     const page=button.dataset.page;
-    if(!button.classList.contains('liner')){
+    if(!silent && button!==liner){
       const cue={album:'photo',bottles:'bottle',memory:'moon',radio:'select'}[page]||'page';
       desktopSounds.sea(cue);
     }
@@ -164,8 +167,6 @@ for(const button of document.querySelectorAll('[data-page]')){
     if(!book.open)book.showModal();
     visit(page);
     book.scrollTop=0;
-  };
-}
 }
 $('#prev').onclick=()=>showPhoto(-1);
 $('#next').onclick=()=>showPhoto(1);
@@ -220,7 +221,10 @@ motion.onclick=()=>{
 };
 const music=$('#music'), tide=$('#tide'), horn=$('#horn'), liner=$('.liner');
 const initialSong=Array.isArray(sea?.songs)?sea.songs.find(i=>i&&typeof i.audio==='string'&&i.audio.trim()):null;
-if(initialSong)tide.src=initialSong.audio;
+function songUrl(src){
+  return /^(tide|lantern)\.mp3$/.test(src)?src+'?v=radio7':src;
+}
+if(initialSong)tide.src=songUrl(initialSong.audio);
 tide.volume=.48;
 horn.volume=.21;
 let listening=false, nextCall=12, playBlocked=false;
@@ -272,7 +276,28 @@ music.onclick=()=>{
     playSea();
   }
 };
-liner.addEventListener('click',callShip);
+// Wait out a second tap so opening the chart does not sound the horn.
+let hornTimer=0;
+function cancelHorn(){
+  clearTimeout(hornTimer);hornTimer=0;
+}
+function openChart(){
+  cancelHorn();
+  openPage(liner);
+}
+liner.addEventListener('click',event=>{
+  if(event.detail===0||hornTimer){openChart();return}
+  hornTimer=setTimeout(()=>{
+    hornTimer=0;
+    if(!book.open&&!liner.inert&&!document.hidden)callShip();
+  },350);
+});
+liner.addEventListener('dblclick',event=>{
+  event.preventDefault();
+  if(!book.open)openChart();
+});
+document.addEventListener('visibilitychange',cancelHorn);
+
 horn.onplaying=()=>liner.classList.add('calling');
 horn.onpause=()=>liner.classList.remove('calling');
 tide.ontimeupdate=()=>{

@@ -29,15 +29,15 @@
 <link rel="stylesheet" href="coast.css?v=cats2">
 <script defer src="daylight.js?v=cats2"></script>
 <script defer src="nowhere/content.js?v=cats2"></script>
-<script defer src="nowhere/sound.js?v=cats2"></script>
-<script defer src="sea-data.js?v=cats2"></script>
+<script defer src="nowhere/sound.js?v=cats3"></script>
+<script defer src="sea-data.js?v=radio7"></script>
 <script defer src="published.js?v=cats2"></script>
-<script defer src="home.js?v=cats2"></script>
+<script defer src="home.js?v=radio7"></script>
 <script defer src="breeze.js?v=cats2"></script>
-<script defer src="coast.js?v=cats2"></script>
+<script defer src="coast.js?v=radio7"></script>
 <noscript><style>.stage{background-image:url(harbor.webp)}</style></noscript>
-<link rel="stylesheet" href="shore.css?v=cats2">
-<script defer src="shore.js?v=cats2"></script>
+<link rel="stylesheet" href="shore.css?v=radio7">
+<script defer src="shore.js?v=radio8"></script>
 <script defer src="swell.js"></script><link rel="stylesheet" href="seasons.css?v=cats2">
 <script defer src="seasons.js?v=cats2"></script>
 <meta property="og:url" content="https://wangjiahong678-hash.github.io/nowhere/"></head>
@@ -54,7 +54,7 @@
   <canvas id="swell" width="1400" height="184" aria-hidden="true"></canvas>
   <div class="tidelight" aria-hidden="true"></div><div class="lightBleed" aria-hidden="true"></div>
   <div class="haze" aria-hidden="true"></div>
-  <button class="liner" data-page="map" title="鸣笛，打开足迹地图" aria-label="游轮 · 足迹地图"></button>
+  <button class="liner" data-page="map" title="单击鸣笛，双击打开足迹地图" aria-label="游轮 · 单击鸣笛，双击或按回车打开足迹地图"></button>
   <button class="hotspot gate" data-page="album" aria-label="点击落日，打开影集"></button>
   <a class="hotspot machine" href="nowhere/index.html" aria-label="打开旧电脑，进入 Nowhere"></a>
   <button class="hotspot cat" aria-label="摸摸黑猫"></button>
@@ -182,12 +182,14 @@
 <form id="pinForm" class="row"><input required maxlength="28" placeholder="地点名称" aria-label="地点名称"><select aria-label="足迹类型"><option>去过</option><option>想去</option></select><button>标在图上</button></form>
 <p class="hint">新标记只保存在本机。先点图选位置，再填地名。</p><div id="pins"></div></section>
 <section id="radio"><div id="channels" aria-label="播放模式"><button id="liveMode" aria-pressed="true">随昼夜</button><button id="songsMode" aria-pressed="false">我的歌单</button></div>
-<div class="record"></div>
-<div id="livePanel"><h3 id="airTitle"></h3><p id="airDesc"></p><button id="airPlay">开始听海</button></div>
-<div id="songsPanel"><h3 id="song"></h3><p id="story"></p>
-<div class="row"><input id="seek" type="range" min="0" max="96" value="0" aria-label="播放进度"><span id="elapsed">0:00</span></div>
-<div class="tools"><button id="backSong">上一首</button><button id="listen">播放</button><button id="nextSong">下一首</button></div>
-</div>
+<div class="turntable">
+<div class="sleeve" aria-hidden="true"><div class="record"></div></div>
+<div id="livePanel"><small id="phaseName"></small><h3 id="airTitle"></h3><p id="airDesc"></p><button id="airPlay">开始听海</button></div>
+<div id="songsPanel" hidden><small id="sideName"></small><h3 id="song"></h3><p id="story"></p>
+<div class="transport"><button id="backSong" aria-label="上一首" title="上一首"><svg viewBox="0 0 20 20"><path d="M4 3h2v14H4zM16 3v14L6 10z"/></svg></button><button id="listen">播放</button><button id="nextSong" aria-label="下一首" title="下一首"><svg viewBox="0 0 20 20"><path d="M14 3h2v14h-2zM4 3v14l10-7z"/></svg></button></div>
+</div></div>
+<div id="songDetails" hidden><div class="progressRow"><span id="elapsed">0:00</span><input id="seek" type="range" min="0" max="96" value="0" aria-label="播放进度"><span id="songDuration">–:––</span></div>
+<div id="trackList" role="group" aria-label="点选曲目"></div></div>
 <div id="mixControls">
 <label>音乐<input type="range" min="0" max="100" id="scoreLevel" value="48"><output for="scoreLevel"></output></label>
 <label>环境<input type="range" min="0" max="100" id="coastLevel" value="38"><output for="coastLevel"></output></label>
@@ -197,7 +199,7 @@
 <ul>
 <li><a href="https://commons.wikimedia.org/wiki/File:Felis_silvestris_catus_meows.ogg" target="_blank" rel="noopener">黑猫 · Felis silvestris catus meows</a> / Tobias Puderer · <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a></li>
 <li><a href="https://commons.wikimedia.org/wiki/File:Meow.ogg" target="_blank" rel="noopener">白猫 · Meow</a> / Dan Crosby · <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a></li>
-<li><a href="https://commons.wikimedia.org/wiki/File:Meow_of_a_pleading_cat.oga" target="_blank" rel="noopener">橘猫 · Meow of a pleading cat</a> / Heismark · 公有领域</li>
+
 <li><a href="https://commons.wikimedia.org/wiki/File:Oceanwavescrushing.ogg" target="_blank" rel="noopener">丹麦海岸 · Oceanwavescrushing</a> / Luftrum · <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a></li>
 <li><a href="https://commons.wikimedia.org/wiki/File:Birdsong_morning_01.ogg" target="_blank" rel="noopener">晨鸟 · Birdsong morning 01</a> / Matutinho · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></li>
 <li><a href="https://commons.wikimedia.org/wiki/File:Western_Gull_Golden_Gate_National_Recreation_Area.ogg" target="_blank" rel="noopener">西美鸥 · Western Gull</a> / National Park Service · 公有领域</li>

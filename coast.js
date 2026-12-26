@@ -253,8 +253,18 @@ function formatTime(seconds){
   const t=Math.floor(sanitizeTime(seconds));
   return Math.floor(t/60)+':'+String(t%60).padStart(2,'0');
 }
+const radioLengths={'tide.mp3':80,'lantern.mp3':90};
+const songRows=songs.map(([src,title],i)=>{
+  const item=action('',()=>{
+    if(track!==i)changeSong(i-track);
+    if(!listening)music.click();
+  });
+  item.append(el('small',String(i+1).padStart(2,'0')),el('span',title),el('time',radioLengths[src]?formatTime(radioLengths[src]):''));
+  $('#trackList').append(item);
+  return item;
+});
 function currentDuration(){
-  return positiveDuration(tide.duration)??savedDuration??96;
+  return positiveDuration(tide.duration)??savedDuration??radioLengths[songs[track]?.[0]]??96;
 }
 function effectiveTime(){
   return pendingTime!==null?pendingTime:sanitizeTime(tide.currentTime);
@@ -265,6 +275,11 @@ function updateTimeUI(seconds=effectiveTime()){
   $('#seek').max=String(maxVal);
   $('#seek').value=String(Math.floor(Math.min(safe,maxVal)));
   $('#elapsed').textContent=formatTime(safe);
+  const duration=positiveDuration(tide.duration)??savedDuration??radioLengths[songs[track]?.[0]];
+  $('#songDuration').textContent=duration?formatTime(duration):'–:––';
+  if(duration&&songRows[track])songRows[track].querySelector('time').textContent=formatTime(duration);
+  $('#seek').style.setProperty('--fill',100*Math.min(1,safe/maxVal)+'%');
+  $('#seek').setAttribute('aria-valuetext',formatTime(safe)+' / '+$('#songDuration').textContent);
 }
 function setRadioDisabled(disabled){
   $('#seek').disabled=disabled;
@@ -284,6 +299,9 @@ function displaySong(){
   }
   setRadioDisabled(false);
   $('#song').textContent=songs[track][1];
+  $('#sideName').textContent='曲目   '+String(track+1).padStart(2,'0')+'  /  '+String(songs.length).padStart(2,'0');
+  $('#radio').dataset.cover=songs[track][0]==='lantern.mp3'?'lantern':'tide';
+  songRows.forEach((row,i)=>row.setAttribute('aria-current',String(i===track)));
   if(!radioError)$('#story').textContent=songs[track][2];
   $('#listen').textContent=listening?'暂停':'播放';
   $('#radio').classList.toggle('playing',listening);
@@ -341,7 +359,7 @@ function restoreRadio(){
   const matched=saved?findSongIndex(saved.audio):-1;
   if(saved&&matched>=0){
     track=matched;
-    savedDuration=positiveDuration(saved.duration);
+    savedDuration=radioLengths[songs[track][0]]??positiveDuration(saved.duration);
     const restored=clampTrackTime(saved.time,savedDuration);
     pendingTime=restored>0?restored:null;
     mutedPref=Boolean(saved.muted);
@@ -354,7 +372,7 @@ function restoreRadio(){
     hasUserRadioState=false;
     if(saved)removeStore(RADIO_KEY);
   }
-  if(tide.getAttribute('src')!==songs[track][0])tide.src=songs[track][0];
+  if(tide.getAttribute('src')!==songUrl(songs[track][0]))tide.src=songUrl(songs[track][0]);
   displaySong();
   updateTimeUI();
 }
@@ -367,8 +385,8 @@ function changeSong(step){
   radioError=false;
   playBlocked=false;
   hasUserRadioState=true;
-  if(tide.getAttribute('src')!==songs[track][0]){
-    tide.src=songs[track][0];
+  if(tide.getAttribute('src')!==songUrl(songs[track][0])){
+    tide.src=songUrl(songs[track][0]);
   }else if(tide.readyState>=1){
     try{tide.currentTime=0}catch{}
   }

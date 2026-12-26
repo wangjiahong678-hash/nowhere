@@ -14,7 +14,7 @@
   <script defer src="visitor-content.js?v=cats2"></script>
   <script defer src="guestbook-public.js"></script>
   <script defer src="guestbook.js"></script>
-  <script defer src="sound.js?v=cats2"></script>
+  <script defer src="sound.js?v=cats3"></script>
   <script defer src="desktop.js?v=cats2"></script>
   <script defer src="weather.js"></script>
   <script defer src="cats.js"></script>
@@ -27,7 +27,7 @@
   <nav id="icons" aria-label="桌面图标"></nav><div id="windows"></div>
 </main>
 <footer><button id="start" aria-controls="menu" aria-expanded="false"><img src="assets/Nowhere-icons/home.png" alt="">开始</button><div id="tasks"></div><button id="player-toggle" aria-expanded="false" aria-controls="player">♫ 播放器</button><time id="clock"></time></footer>
-<aside id="player" aria-label="桌面音乐播放器" hidden><div class="bar"><img src="assets/Nowhere-icons/works.png" alt=""><strong>Now Playing…</strong><button id="player-hide" aria-label="收起播放器">_</button></div><div class="display"><div class="meters" aria-hidden="true"></div><span>Distant Summer</span><time id="elapsed">00:00</time></div><div class="deck"><button id="listen" aria-pressed="false">▶ 播放</button><label>音量 <input id="volume" type="range" min="0" max="100" value="48"></label></div><small id="audio-status" role="status"></small></aside>
+<aside id="player" aria-label="桌面音乐播放器" hidden><div class="bar"><img src="assets/Nowhere-icons/works.png" alt=""><strong>Now Playing…</strong><button id="player-hide" aria-label="收起播放器">_</button></div><div class="display"><div class="meters" aria-hidden="true"></div><span>未结束的暑假</span><time id="elapsed">00:00</time></div><div class="deck"><button id="listen" aria-pressed="false">▶ 播放</button><label>音量 <input id="volume" type="range" min="0" max="100" value="48"></label></div><small id="audio-status" role="status"></small></aside>
 <nav id="menu" aria-label="开始菜单" hidden></nav>
 <template id="home">
   <article class="mail-card" aria-label="来自 Nowhere 的明信片">
@@ -54,9 +54,7 @@
 <template id="diary"><h2>记录</h2><button class="entry" data-open="note"><small>2026.12.01</small><b>会飞的猫留下了</b></button></template>
 <template id="note"><small>建站手记 · 2026.12.01</small><h2>会飞的猫留下了</h2><p>今天决定把草地上的巨大猫影撤掉。会飞的猫留下了。</p><div class="study"><img class="photo" src="assets/scene/final-study.webp" alt="定稿后的草地、漂浮的小猫与草方块"><div role="group" aria-label="对照两版草地"><button data-study="shadow" aria-pressed="false">猫影草稿</button><button data-study="final" aria-pressed="true">定稿</button></div></div><button data-open="diary">回到记录</button></template>
 <template id="works"><div class="path">Nowhere / 作品</div><div class="blank"></div><div class="status">0 个项目</div></template>
-<template id="links"><h2>友情链接</h2><p>这里给朋友们的站点留了位置。</p><div class="status">0 个链接</div><details><summary>猫叫录音来源</summary><p>节选、滤波、调整音量并转码，片段沿用各自许可。</p><ul><li><a href="https://commons.wikimedia.org/wiki/File:Felis_silvestris_catus_meows.ogg" target="_blank" rel="noopener">黑猫 · Felis silvestris catus meows</a> / Tobias Puderer · <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a></li>
-<li><a href="https://commons.wikimedia.org/wiki/File:Meow.ogg" target="_blank" rel="noopener">白猫 · Meow</a> / Dan Crosby · <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a></li>
-<li><a href="https://commons.wikimedia.org/wiki/File:Meow_of_a_pleading_cat.oga" target="_blank" rel="noopener">橘猫 · Meow of a pleading cat</a> / Heismark · 公有领域</li></ul></details></template>
+<template id="links"><h2>友情链接</h2><p>这里给朋友们的站点留了位置。</p><div class="status">0 个链接</div></template>
 <template id="guestbook">
   <section class="guest-wall" aria-label="公开留言">
     <div class="guest-heading"><h2 tabindex="-1">公开留言</h2><button type="button" data-write-guest data-open="guestbook/write" disabled>写留言</button></div>
@@ -76,5 +74,5 @@
 <template id="door"><h2>门缝里，漏进来一点潮声。</h2><p>关机，沿着潮声回海边？也可以随便逛逛，看看下一场天气。</p><div class="door-actions"><button data-return-coast>回到温橘海</button><button data-cross-door>随便逛逛</button><button data-close>留在桌面</button></div></template>
 <template id="crt"><div class="mini"><strong>Nowhere.net</strong><button data-open="random-about"><img src="assets/Nowhere-icons/about.png" alt="">了解本站的主人</button></div></template>
 <template id="wallpaper"><img class="photo" src="assets/landscape.webp" alt="Nowhere 完整横版壁纸"></template>
-<script defer src="player.js?v=cats2"></script>
+<script defer src="player.js?v=weatherOST1"></script>
 </body></html>
