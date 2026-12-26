@@ -86,7 +86,7 @@ function renderGrid(){
     img.src=thumb||src;
     tile.append(img,document.createTextNode(title));
     tile.setAttribute('aria-current',String(i===index));
-    tile.onclick=()=>{index=i;setGrid(false);showPhoto();$('#enlarge').focus({preventScroll:true})};
+    tile.onclick=()=>{desktopSounds.sea('photo');index=i;setGrid(false);showPhoto();$('#enlarge').focus({preventScroll:true})};
     return tile;
   });
   sheet.replaceChildren(...tiles);
@@ -109,6 +109,7 @@ book.oncancel=e=>{
 };
 book.onclose=()=>{zoom(false);setGrid(false)};
 function showPhoto(offset=0){
+  if(offset)desktopSounds.sea('photo');
   const list=selection();
   index=(index+offset+list.length)%list.length;
   const [src,title,caption]=list[index];
@@ -129,6 +130,7 @@ $('#favorite').onclick=()=>{
   const src=selection()[index][0];
   const next=favorites.includes(src)?favorites.filter(s=>s!==src):[...favorites,src];
   if(!saveList('favorites',next,$('#albumStatus')))return;
+  desktopSounds.sea(next.includes(src)?'saved':'select');
   favorites=next;
   if(!selection().length){filtered=false;index=photos.findIndex(p=>p[0]===src)}
   showPhoto();
@@ -148,6 +150,10 @@ function wireNavigation(){
 for(const button of document.querySelectorAll('[data-page]')){
   button.onclick=()=>{
     const page=button.dataset.page;
+    if(!button.classList.contains('liner')){
+      const cue={album:'photo',bottles:'bottle',memory:'moon',radio:'select'}[page]||'page';
+      desktopSounds.sea(cue);
+    }
     $('#heading').textContent={...titles,notes:'时光轴',album:'影集',about:'关于我',mail:'灯塔信箱'}[page];
     if(page==='mail')renderLetters();
     for(const section of book.querySelectorAll('section')) section.hidden=section.id!==page;
@@ -200,9 +206,9 @@ shot.ontouchend=e=>{
 let timer;
 $('.cat').onclick=()=>{
   clearTimeout(timer);
-  $('#meow').textContent=['喵？','看海呢。','电脑还开着。','花枝上有秘密。','听，船来了。'][Math.floor(Math.random()*5)];
+  $('#meow').textContent=['喵？','看海呢。','草地那边，屏幕还亮着。','花枝上挂着一小段从前。','听，汽笛把海叫醒了。'][Math.floor(Math.random()*5)];
   timer=setTimeout(()=>$('#meow').textContent='',2100);
-  desktopSounds.meow('tuxedo');
+  desktopSounds.meow('duskCat');
 };
 
 const stage = $('.stage'), motion = $('#motion');

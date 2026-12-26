@@ -25,21 +25,21 @@
 <link rel="icon" href="favicon-32.png" type="image/png" sizes="32x32">
 <link rel="apple-touch-icon" href="apple-touch-icon.png" sizes="180x180">
 <link rel="preload" as="image" href="sunset-core.webp">
-<link rel="stylesheet" href="home.css?v=cycle16">
-<link rel="stylesheet" href="coast.css?v=cycle16">
-<script defer src="daylight.js?v=cycle16"></script>
-<script defer src="nowhere/content.js"></script>
-<script defer src="nowhere/sound.js?v=coast15"></script>
-<script defer src="sea-data.js"></script>
-<script defer src="published.js?v=cycle16"></script>
-<script defer src="home.js?v=cycle16"></script>
-<script defer src="breeze.js?v=cycle16"></script>
-<script defer src="coast.js?v=cycle16"></script>
+<link rel="stylesheet" href="home.css?v=cats2">
+<link rel="stylesheet" href="coast.css?v=cats2">
+<script defer src="daylight.js?v=cats2"></script>
+<script defer src="nowhere/content.js?v=cats2"></script>
+<script defer src="nowhere/sound.js?v=cats2"></script>
+<script defer src="sea-data.js?v=cats2"></script>
+<script defer src="published.js?v=cats2"></script>
+<script defer src="home.js?v=cats2"></script>
+<script defer src="breeze.js?v=cats2"></script>
+<script defer src="coast.js?v=cats2"></script>
 <noscript><style>.stage{background-image:url(harbor.webp)}</style></noscript>
-<link rel="stylesheet" href="shore.css?v=cycle16">
-<script defer src="shore.js?v=cycle16"></script>
-<script defer src="swell.js"></script><link rel="stylesheet" href="seasons.css?v=cycle16">
-<script defer src="seasons.js?v=cycle16"></script>
+<link rel="stylesheet" href="shore.css?v=cats2">
+<script defer src="shore.js?v=cats2"></script>
+<script defer src="swell.js"></script><link rel="stylesheet" href="seasons.css?v=cats2">
+<script defer src="seasons.js?v=cats2"></script>
 <meta property="og:url" content="https://wangjiahong678-hash.github.io/nowhere/"></head>
 <body>
 <main>
@@ -86,6 +86,7 @@
 <div id="boatMirror" hidden aria-hidden="true"><svg viewBox="0 0 164 54"><use href="#cruise25"/></svg></div>
 <div id="pairPose" aria-hidden="true"></div>
 <div id="gaze" aria-hidden="true"></div>
+<button id="island" hidden type="button" aria-haspopup="dialog"></button>
 <button id="witness" hidden aria-label="请黑猫回头" aria-pressed="false" title="轻轻叫它一声"></button>
 <span id="whisper" role="status"></span>
 <button id="cloudCat" hidden title="和白猫打招呼" aria-label="和白猫打招呼"></button>
@@ -122,7 +123,7 @@
   <div id="orbit" aria-hidden="true"></div>
   <div class="hourDigits">25:00</div>
   <div class="hourLine">给来不及发生的事，留一点时间。</div>
-</div><button id="returnHour"  hidden>回到海岸</button><aside>
+</div><button id="returnHour"  hidden>回到海岸</button><button id="hourListen" hidden aria-pressed="false">♫ 听海</button><aside>
 <button id="station" data-page="radio" aria-label="私人电台" title="私人电台">♫</button>
 <button id="music" aria-pressed="false" title="海浪与琴声 · 潮汐"><span aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><b>听海</b></button>
 <button id="motion" aria-pressed="true" aria-label="场景动画" title="暂停动画">Ⅱ</button>
@@ -140,7 +141,7 @@
 <figure><button id="enlarge" aria-label="放大照片"><img id="shot" alt="" decoding="async"></button><figcaption><h3></h3><p></p></figcaption></figure>
 <div class="controls"><button id="prev" aria-label="上一张">←</button><output id="photoCount" aria-live="polite"></output><button id="next" aria-label="下一张">→</button></div>
 </section>
-<section id="guide"><p class="hint" id="clock"></p><div id="seasonPicker" role="group" aria-label="选择季节">
+<section id="guide"><p class="hint" id="clock"></p><button id="shelf" hidden>翻开记忆册　↗</button><div id="seasonPicker" role="group" aria-label="选择季节">
   <button type="button" id="seasonToggle" role="switch" aria-checked="false" aria-controls="seasonSettings"><span>季节效果</span><span aria-hidden="true" id="seasonState">关</span></button>
   <div id="seasonSettings" hidden>
   <div class="seasonHeading"><span>海岸四季</span><button id="calendar" aria-pressed="true">跟随月份</button></div>
@@ -154,8 +155,21 @@
 </div>
 <div id="paths"></div>
 <label>海边的光线 <select id="light"><option value="preview" disabled hidden>时间环预览</option><option value="auto">跟随本地时间</option><option value="dawn">清晨</option><option value="day">白昼</option><option value="dusk">黄昏</option><option value="night">深夜</option></select></label></section>
+<section id="savedLeaves" hidden>
+<div id="leafList"></div><p class="hint">书页只保存在这个浏览器里，清除网站数据后会消失。</p></section>
 <section id="signal" hidden>
-<div id="signalCode"></div><h3 id="signalTitle"></h3><p id="signalText"></p><div id="postmark">温橘海</div>
+<div id="leafBody">
+<div>
+<div id="leafPrint" aria-hidden="true"></div>
+<div id="leafPlayer" hidden>
+<button id="islandSound" aria-pressed="false"><span><span id="soundName"></span><small id="soundAction">听听这里</small></span></button>
+<input id="leafVolume" type="range" min="0" max="100" aria-label="岛屿环境音量" title="岛屿环境音量">
+</div></div>
+<div id="leafWriting"><div id="signalCode"></div><h3 id="signalTitle" tabindex="-1"></h3><p id="signalText"></p><div id="postmark">温橘海</div></div>
+</div>
+<div class="leafTools"><button id="toShelf">☰　目录</button><div id="leafNav" hidden>
+<button id="leafPrev">上一页</button><span id="leafNumber"></span><button id="leafNext">下一页</button>
+</div></div><div id="leafSave" role="status"></div>
 </section><section id="notes"><div id="years" class="row"></div><div id="events"></div></section>
 <section id="memory"><div class="print"></div><h3></h3><p></p><div class="tools"><button data-page="notes">回到时光轴</button><button id="again">再拾一片 ↻</button></div></section>
 <section id="map">
@@ -177,14 +191,22 @@
 <div id="mixControls">
 <label>音乐<input type="range" min="0" max="100" id="scoreLevel" value="48"><output for="scoreLevel"></output></label>
 <label>环境<input type="range" min="0" max="100" id="coastLevel" value="38"><output for="coastLevel"></output></label>
+<label>音效<input type="range" min="0" max="100" id="effectLevel" value="65"><output for="effectLevel"></output></label>
 </div><details id="fieldNotes"><summary>海岸实录 · 声音来源</summary>
-<p>以下实录经节选、滤波、音量调整与转码，连续环境声做了循环衔接。点击曲名查看原件。</p>
+<p>猫叫、浮岛手记与海岸电台使用以下实录，经节选、滤波、音量调整与转码，连续环境声做了循环衔接。点击曲名查看原件。</p>
 <ul>
+<li><a href="https://commons.wikimedia.org/wiki/File:Felis_silvestris_catus_meows.ogg" target="_blank" rel="noopener">黑猫 · Felis silvestris catus meows</a> / Tobias Puderer · <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a></li>
+<li><a href="https://commons.wikimedia.org/wiki/File:Meow.ogg" target="_blank" rel="noopener">白猫 · Meow</a> / Dan Crosby · <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a></li>
+<li><a href="https://commons.wikimedia.org/wiki/File:Meow_of_a_pleading_cat.oga" target="_blank" rel="noopener">橘猫 · Meow of a pleading cat</a> / Heismark · 公有领域</li>
 <li><a href="https://commons.wikimedia.org/wiki/File:Oceanwavescrushing.ogg" target="_blank" rel="noopener">丹麦海岸 · Oceanwavescrushing</a> / Luftrum · <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a></li>
 <li><a href="https://commons.wikimedia.org/wiki/File:Birdsong_morning_01.ogg" target="_blank" rel="noopener">晨鸟 · Birdsong morning 01</a> / Matutinho · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></li>
 <li><a href="https://commons.wikimedia.org/wiki/File:Western_Gull_Golden_Gate_National_Recreation_Area.ogg" target="_blank" rel="noopener">西美鸥 · Western Gull</a> / National Park Service · 公有领域</li>
 <li><a href="https://commons.wikimedia.org/wiki/File:Crickets_choir.ogg" target="_blank" rel="noopener">夜虫 · Crickets choir</a> / Serg Childed · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></li>
-</ul><p>各录音片段沿用以上许可。含晨鸟和虫鸣的试听混音按 <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a> 分享。</p></details>
+<li><a href="https://commons.wikimedia.org/wiki/File:Cicadas_in_Greece.ogg" target="_blank" rel="noopener">天台 · 夏蝉</a> / Channel R · 公有领域</li>
+<li><a href="https://commons.wikimedia.org/wiki/File:Old_school_bell_2.ogg" target="_blank" rel="noopener">球场 · 老校铃</a> / ezwa · 公有领域</li>
+<li><a href="https://commons.wikimedia.org/wiki/File:Door_handle_creaking.ogg" target="_blank" rel="noopener">草地 · 木门</a> / stephan · 公有领域</li>
+<li><a href="https://commons.wikimedia.org/wiki/File:Trains_through_a_railwa.ogg" target="_blank" rel="noopener">车站 · 列车</a> / ezwa · 公有领域</li>
+</ul><p>各录音片段沿用以上许可。含晨鸟或夜虫的浮岛混音（天台、球场、草地）和试听混音按 <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a> 分享。</p></details>
 <p id="mixHint" class="hint" role="status">关掉窗口也能继续听。</p>
 <a class="enter" href="https://music.163.com/#/search/m/?s=Cafun%C3%A9%20Tek%20It" target="_blank" rel="noopener noreferrer">站外选曲 · Cafuné — Tek It ↗</a></section>
 <section id="bottles"><div class="print"></div><p id="paper"></p><div class="tools"><span id="origin"></span><button id="fish">再捞一只 ↻</button></div>

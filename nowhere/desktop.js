@@ -47,7 +47,7 @@ function leaveDesktop(){
 function powerOff(){
   if(powerTimer!==null){leaveDesktop();return}
   toggleMenu(false);
-  desktopSounds.play('close',true);
+  document.dispatchEvent(new Event('sea:shutdown'));desktopSounds.play('shutdown',true);
   const still=motionPaused||reducedMotion.matches;
   if(!still)root.classList.add('power-off');
   powerTimer=setTimeout(leaveDesktop,still?210:1260);
@@ -99,7 +99,7 @@ function trace(from,to){
 }
 const start=document.querySelector('#start');
 function toggleMenu(show){menu.hidden=!show;start.setAttribute('aria-expanded',String(show))}
-start.onclick=()=>toggleMenu(menu.hidden);
+start.onclick=()=>{desktopSounds.play('select');toggleMenu(menu.hidden)};
 document.addEventListener('pointerdown',e=>{if(!menu.contains(e.target)&&!start.contains(e.target))toggleMenu(false)});
 function raise(id){
   const item=windows.get(id), restored=item.win.hidden;
@@ -191,6 +191,7 @@ function navigate(id,source){
 document.addEventListener('click',e=>{
   const study=e.target.closest('[data-study]');
   if(study){
+    desktopSounds.play('photo');
     const wrap=study.closest('.study'),draft=study.dataset.study==='shadow',picture=wrap.querySelector('img');
     picture.src='assets/scene/'+(draft?'shadow':'final')+'-study.webp';picture.alt=draft?'草稿中横跨草地的巨大猫影':'定稿中的草地和漂浮方块';
     wrap.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b===study)));return

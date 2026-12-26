@@ -35,7 +35,7 @@ function remember(){
   print.style.backgroundSize=fragment[3]?'cover':'';
   timeline(yearOf(fragment));
 }
-$('#again').onclick=remember;
+$('#again').onclick=()=>{desktopSounds.sea('page');remember()};
 const light=$('#light');
 light.value=readList('light')[0]||'auto';
 if(!light.value||light.value==='preview') light.value='auto';
@@ -479,7 +479,7 @@ async function shore(){
  $('#mode').textContent=shared?'匿名投递，站主审核后才会被其他人捞到。请勿填写私人信息。':'本机模式 · 可以捞到站内公开内容和本机投放的瓶子，新投递只保存在此浏览器。';
  send.disabled=false;fish();
 }
-$('#fish').onclick=fish;
+$('#fish').onclick=()=>{desktopSounds.sea('bottle');fish()};
 $('#removeBottle').onclick=()=>{
  if(!shared&&saveList('bottles',readList('bottles').filter(b=>b.id!==bottle.id),$('#sent')))fish();
 };
@@ -494,6 +494,7 @@ $('#throw').onsubmit=async e=>{
    const res=await fetch('api/bottles',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({text})});
    if(!res.ok||!(await res.json()).pending)throw Error();
   }else if(!saveList('bottles',[{text,id:Date.now()},...readList('bottles')],status))return;
+  desktopSounds.sea('rain');
   status.textContent=online?'已投递，等待站主审核。':'已放入本机的海里。';
   field.value='';
  }catch{status.textContent='投递失败，文字已保留，请稍后再试。'}finally{busy=false}

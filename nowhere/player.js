@@ -211,7 +211,16 @@
   }
   listen.onclick = () => {wanted=!wanted;sync()};
   if(!AudioEngine){listen.disabled=true;status.textContent='此浏览器暂不支持音乐播放。'}
-  volume.oninput=()=>{if(master)master.gain.setTargetAtTime(volume.valueAsNumber/100,context.currentTime,.025)};
+  try {
+    const saved=JSON.parse(localStorage.getItem('wenjuhai.shore'));
+    if(Number.isFinite(saved?.level))volume.value=saved.level;
+  }catch{}
+  volume.oninput=()=>{
+    try{
+      const key='wenjuhai.shore';
+      localStorage.setItem(key,JSON.stringify({...JSON.parse(localStorage.getItem(key)),level:+volume.value}));
+    }catch{}
+    if(master)master.gain.setTargetAtTime(volume.valueAsNumber/100,context.currentTime,.025)};
   document.addEventListener('nowhere:weather',e=>{
     const next=e.detail?.weather;
     if(!Object.hasOwn(scores,next)||next===weather)return;
@@ -219,5 +228,18 @@
     sync();
   });
   document.addEventListener('visibilitychange',sync);
+  document.addEventListener('sea:shutdown',()=>{
+    try{if(wanted)sessionStorage.setItem('sea:return','1')}catch{}
+    if(master)master.gain.setTargetAtTime(0,context.currentTime,.12);
+  });
+  try{
+    if(sessionStorage.getItem('sea:boot')==='1'&&AudioEngine){
+      sessionStorage.removeItem('sea:boot');
+      wanted=true;sync();
+      const resume=()=>{if(wanted&&context?.state==='suspended')context.resume().catch(()=>{})};
+      document.addEventListener('pointerdown',resume,{once:true});
+      document.addEventListener('keydown',resume,{once:true});
+    }
+  }catch{}
   paint();
 })();

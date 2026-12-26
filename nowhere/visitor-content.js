@@ -201,10 +201,12 @@ const visitorContent = (() => {
     card.addEventListener('click', async event => {
       if (turning) return;
       if (event.target.closest('[data-card-next]')) {
+        desktopSounds.play('page');
         refreshPostcard(content);
         return;
       }
       if (!control.contains(event.target) && (bio.contains(event.target) || !window.getSelection()?.isCollapsed)) return;
+      desktopSounds.play('page');
       const toBack = back.hidden;
       const current = toBack ? front : back, next = toBack ? back : front;
       const direction = toBack ? 1 : -1;

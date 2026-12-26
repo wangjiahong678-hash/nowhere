@@ -1,7 +1,7 @@
 (()=>{
  const main=$('main'),canvas=$('#seasonAir'),g=canvas.getContext('2d');
  const options=[...document.querySelectorAll('.seasons button')],names=options.map(el=>el.dataset.season);
- const words=['春 · 窗外落着小雨，花瓣飘进了海里。','夏 · 白天看燕子，夜里等一盏一盏的萤火。','秋 · 风把一枚银杏叶夹进了信里。','冬 · 第一场雪，落到海上就不见了。'];
+ const words=['春 · 雨落得轻，几瓣花先到了海上。','夏 · 燕子收了翅，草间的小灯一盏盏亮了。','秋 · 拆开信，掉出一枚扇形的黄昏。','冬 · 初雪落到海上，连脚印也没留下。'];
  const toggle=$('#seasonToggle');
  let enabled=readList('seasonEffects')[0]===true;
  toggle.onclick=()=>{
@@ -214,71 +214,163 @@
    $('#signalText').textContent=text;
    book.showModal();book.scrollTop=0;
  }
- $('#phantom').onclick=()=>note('PASSAGE   /   025','一张没有日期的船票','乘客一人，随行黑猫一只。\n\n船长说，海上的钟每天都慢一点。\n沿着那条像 ∞ 的航线，朝同一个方向绕三圈，你就能把攒下来的时间领走。');
- $('#crtNote').onclick=()=>note('INBOX   /   00:30','你那边天亮了吗？','我把那天的黄昏留在了桌面上。\n\n要是屏幕又闪了，就轻轻拍两下机箱，别把猫吵醒。\n\n还有，记得开窗。今天海风很好。');
+ const leaves=sea.leaves;
+ const tags=['天台','球场','草地','车站','夜航','收件箱','月光'];
+ const found=[...new Set(readList('leaves').filter(i=>Number.isInteger(i)&&i>=0&&i<leaves.length))];
+ let previousLeaf=found.at(-1);
+ let recalled=false;
+ function chooseIsland(){
+   const weights=leaves.slice(0,4).map(row=>Number(row.chance));
+   let roll=Math.random()*weights.reduce((a,b)=>a+b,0);
+   return weights.findIndex(weight=>(roll-=weight)<0);
+ }
+ const island=$('#island'),shelf=$('#shelf'),pages=$('#savedLeaves'),sound=$('#islandSound');
+ const scenes=['天台蝉鸣','放学校铃','木门与风','远去的列车'];
+ const print=$('#leafPrint'),gain=$('#leafVolume'),player=$('#leafPlayer');
+ const previous=$('#leafPrev'),forward=$('#leafNext');
+ let playing=null,current=-1,order=[],shelfTop=0;
+ const savedVolume=readList('leafVolume')[0];
+ gain.value=Number.isFinite(savedVolume)?savedVolume:$('#coastLevel').value;
+ function drawGain(){gain.style.setProperty('--fill',gain.value+'%');gain.setAttribute('aria-valuetext',gain.value+'%')}
+ drawGain();
+ function fadeClip(clip,to,ms,done){
+   cancelAnimationFrame(clip.ramp);
+   const start=performance.now(),from=clip.volume;
+   function frame(now){
+     const t=Math.min(1,Math.max(0,(now-start)/ms));
+     clip.volume=from+(to-from)*t*t*(3-2*t);
+     if(t<1)clip.ramp=requestAnimationFrame(frame);
+     else done?.();
+   }
+   clip.ramp=requestAnimationFrame(frame);
+ }
+ function stopLeaf(immediate=false){
+   const clip=playing;playing=null;
+   if(clip){
+     const halt=()=>{clip.pause();clip.removeAttribute('src');clip.load()};
+     if(immediate||document.hidden||clip.paused){cancelAnimationFrame(clip.ramp);halt()}
+     else fadeClip(clip,0,280,halt);
+     document.dispatchEvent(new Event('island:stop'));
+   }
+   sound.setAttribute('aria-pressed','false');
+   $('#soundAction').textContent='听听这里';
+   
+ }
+ gain.oninput=()=>{
+   drawGain();
+   if(playing)fadeClip(playing,+gain.value/100,65);
+   if(+gain.value===0)stopLeaf(true);
+   else if(!playing)$('#soundAction').textContent='听听这里';
+ };
+ gain.onchange=()=>{try{localStorage.setItem('wenjuhai.leafVolume',JSON.stringify([+gain.value]))}catch{}};
+ sound.onclick=async()=>{
+   if(playing){stopLeaf();return}
+   if(+gain.value===0){$('#soundAction').textContent='请调高音量';gain.focus();return}
+   const clip=new Audio('island'+current+'.mp3?v=folio2');
+   clip.loop=true;clip.volume=0;playing=clip;
+   sound.setAttribute('aria-pressed','true');
+   $('#soundAction').textContent='加载中';
+   const fail=()=>{if(playing===clip){stopLeaf(true);$('#soundAction').textContent='重新播放'}};
+   clip.onerror=fail;
+   try{
+     await clip.play();
+     if(playing!==clip){clip.pause();return}
+     document.dispatchEvent(new Event('island:play'));
+     $('#soundAction').textContent='停止';
+     fadeClip(clip,+gain.value/100,900);
+   }catch{fail()}
+ };
+ book.addEventListener('close',()=>{stopLeaf();current=-1;shelfTop=0});
+ document.addEventListener('visibilitychange',()=>{if(document.hidden)stopLeaf(true)});
+ window.addEventListener('pagehide',()=>stopLeaf(true));
+ function picture(el,i){
+   el.style.backgroundImage='url('+(i<4?'isle-'+i+'.webp':'sky-night.webp')+')';
+   el.dataset.view=i<4?'island':['ship','mail','moon'][i-4];
+ }
+ function contents(){
+   stopLeaf();
+   for(const section of book.querySelectorAll('section'))section.hidden=section!==pages;
+   $('#heading').textContent='记忆册';
+   const list=$('#leafList');list.replaceChildren();
+   if(current<0)order=found.slice().reverse();
+   for(const i of order){
+     const b=document.createElement('button'),thumb=document.createElement('span'),title=document.createElement('strong');
+     const sample=document.createElement('span'),copy=document.createElement('span'),tag=document.createElement('small');
+     thumb.className='leafThumb';thumb.style.backgroundPosition='center '+(100*i/6)+'%';copy.className='leafCopy';
+     tag.textContent=tags[i]+'　·　'+(i<4?'岛上手记':'海上来信');
+     title.textContent=leaves[i].title;
+     sample.textContent=leaves[i].text.split('\n')[0];
+     copy.append(tag,title,sample);b.append(thumb,copy);
+     b.onclick=()=>{shelfTop=book.scrollTop;readLeaf(i,true)};
+     list.append(b);
+   }
+   book.scrollTop=shelfTop;
+   const target=list.children[Math.max(0,order.indexOf(current))];
+   target?.focus({preventScroll:true});
+   if(target && current>=0)target.scrollIntoView({block:'nearest'});
+ }
+ $('#toShelf').onclick=shelf.onclick=contents;
+ shelf.hidden=!found.length;
+ function readLeaf(i,browsing=false){
+   stopLeaf();
+   desktopSounds.sea(browsing?'page':i===6?'moon':i===4?'sail':'page');
+   const row=leaves[i];current=i;
+   if(found.includes(i))found.splice(found.indexOf(i),1);
+   found.push(i);shelf.hidden=false;
+   if(!browsing)order=found.slice().reverse();
+   const saved=saveList('leaves',found,$('#leafSave'));
+   if(!saved)$('#leafSave').textContent='这次只能留在当前页面，刷新后可能会丢失。';
+   player.hidden=i>=4;sound.hidden=i>=4;
+   $('#soundName').textContent=scenes[i]||'';
+   picture(print,i);
+   const idx=order.indexOf(i);
+   previous.disabled=idx<=0;forward.disabled=idx>=order.length-1;
+   $('#leafNav').hidden=order.length<2;
+   $('#leafNumber').textContent=String(idx+1).padStart(2,'0')+' / '+String(order.length).padStart(2,'0');
+   note(tags[i]+'　 /　'+(i<4||i===6?'25:00':i===4?'夜航船票':'未署名的信'),row.title,row.text);
+   $('#heading').textContent=i<4?'岛上手记':'海上来信';
+   $('#signalTitle').focus({preventScroll:true});
+ }
+ function turn(delta){
+   const next=order[order.indexOf(current)+delta];
+   if(next!==undefined)readLeaf(next,true);
+ }
+ previous.onclick=()=>turn(-1);forward.onclick=()=>turn(1);
+ book.addEventListener('keydown',e=>{
+   if($('#signal').hidden||e.target===gain||e.altKey||e.metaKey||e.ctrlKey)return;
+   if(['ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();turn(e.key==='ArrowLeft'?-1:1)}
+ });
+
+
+ island.onclick=()=>{quiet();readLeaf(Number(main.dataset.island))};
+ $('#phantom').onclick=()=>readLeaf(4);
+ $('#crtNote').onclick=()=>readLeaf(5);
+
  const boat=$('#skyShip'),moon=$('#skyLetter'),plate=$('#seaLight');
  const coastItems=[...$('.stage').querySelectorAll('.hotspot,.liner,#phantom,#crtNote')];
 
  const cat25=$('#witness'),whisper=$('#whisper');
  const white=$('#cloudCat');
- let speech,reply,touches=0;
- function callCat(isWhite){
+ let speech,reply,touches=0,exchangeId=0;
+ async function callCat(isWhite){
    clearTimeout(reply);
-   desktopSounds.meow(isWhite?'cloudCat':'duskCat');
-   if(++touches%3===1)reply=setTimeout(()=>{
+   const id=++exchangeId, answer=++touches%3===1;
+   const duration=await desktopSounds.meow(isWhite?'cloudCat':'duskCat');
+   if(!answer||!duration||id!==exchangeId)return;
+   reply=setTimeout(()=>{
      if(aboard&&!document.hidden&&!book.open)desktopSounds.meow(isWhite?'duskCat':'cloudCat');
-   },isWhite?680:1050);
+   },duration*1000+190);
  }
  // Each exchange can start with either cat. The other cat supplies the second line.
  const exchanges={
-   black:[
-     ['你那边，现在几点了？','别问啦，鱼都还没吃晚饭呢。'],
-     ['你不在的时候，太阳也没有落下。','我拿胡须量过了，没动。'],
-     ['你看，海面上少了一个倒影。','啊，你坐得太远了。往前挪挪？'],
-     ['你把这扇窗关上，海还在吗？','在呀。上次我还掉下去了。'],
-     ['我知道你又把时间拨回去了。','怪不得刚才那阵风又吹了一遍。'],
-     ['其实，我也能看见你。','它刚才还以为你是只大猫。'],
-     ['你读到这里，已经绕了三圈。','我追自己的尾巴也能绕三圈。'],
-     ['你那边的夏天，也有蝉吗？','这儿的蝉只在午睡时唱歌。'],
-     ['你把声音关小一点试试。','它想听听你那边的海。'],
-     ['别急着关掉这个窗口。','等那滴水落进海里再走吧。'],
-     ['听说你那边有明天。','那明天的太阳，还是这一颗吗？'],
-     ['屏幕上那根毛，是我蹭的。','才怪。你的毛哪有这么长。']
-   ],
-   white:[
-     ['岛上那棵松树，今天长高了一点。','你昨天也这么说。'],
-     ['那座城里的人，怎么晾衣服呀？','夹紧一点。'],
-     ['海里那只白猫，一直学我。','你先别动，看它怎么办。'],
-     ['你坐这儿吧，桌子还热着。','小心键盘。上次它踩出了三个夏天。'],
-     ['我捡到一小块夕阳。','它说的是键盘底下那片橘子皮。'],
-     ['等风小一点，我想跳到那座岛上。','先从桌子跳到椅子上试试。'],
-     ['你闻到了吗？是晒过的窗帘。','这件事，屏幕暂时还做不到。'],
-     ['那三只鸟是不是认错路了？','它们在等最后一个人放学。'],
-     ['月亮白天也上班，辛苦啦。','它说今天算加班。'],
-     ['灯塔刚才朝我眨眼了。','你也眨一下。礼貌点。'],
-     ['我的尾巴碰着你了吗？','它给你留了半张桌子。'],
-     ['我只在这一个小时里醒着。','它睡着的时候，我替它看海。']
-   ],
-   flightBlack:[
-     ['你刚刚把船从海里拎起来了。','再高点，它就能靠岸啦。'],
-     ['你那边的船，也这么走吗？','走水路会弄湿脚呀。'],
-     ['船票背面写着，终点是昨天。','那我得去拿落在昨天的小鱼干。']
-   ],
-   flightWhite:[
-     ['船开去给岛上的树送雨了。','它顺路还捎了一封信。'],
-     ['你看，海里那艘也在往下开！','它们约好在另一边碰头。'],
-     ['坐到最上面，能摸到月亮吗？','够不到。你得站起来。']
-   ],
-   moonBlack:[
-     ['那封信里没写收件人。','可你一来，月亮就亮了。'],
-     ['你读信的时候，我听见了翻页声。','那是我踩到了树叶。']
-   ],
-   moonWhite:[
-     ['月亮里有信？我一直以为是蛋黄。','所以我才不让它舔。'],
-     ['回信要贴几颗星星？','一颗就够。寄得很近。']
-   ],
-   dockBlack:[['船回来了。你呢？','来了呀，就坐在我们旁边。']],
-   dockWhite:[['嘘，船刚刚睡着。','你小声点，别再把它点醒了。']]
+   black:sea.dialogues.slice(0,12).map(row=>row.text.split('\n')),
+   white:sea.dialogues.slice(12,24).map(row=>row.text.split('\n')),
+   flightBlack:sea.dialogues.slice(24,27).map(row=>row.text.split('\n')),
+   flightWhite:sea.dialogues.slice(27,30).map(row=>row.text.split('\n')),
+   moonBlack:sea.dialogues.slice(30,32).map(row=>row.text.split('\n')),
+   moonWhite:sea.dialogues.slice(32,34).map(row=>row.text.split('\n')),
+   dockBlack:sea.dialogues.slice(34,35).map(row=>row.text.split('\n')),
+   dockWhite:sea.dialogues.slice(35,36).map(row=>row.text.split('\n'))
  };
  const decks=new Map();
  function drawExchange(key){
@@ -297,26 +389,9 @@
    return deck.last=deck.cards.pop();
  }
  // The white cat never hears the lines addressed to the visitor.
- const privateLines=[
-   '她不知道外面还有二十四个小时。',
-   '对她来说，我们从来没有分开过。',
-   '你离开以后，我就得回去看那片海了。',
-   '别告诉她，好吗？',
-   '谢谢你，又转了三圈。'
- ];
- const together=[
-   ['你压到我尾巴了。','哦。','……没让你坐那么远。'],
-   ['你喜欢太阳还是月亮？','旁边这个。','我问的是天上的！','哦，那月亮。'],
-   ['我们以后住在那座岛上好不好？','好。','你都没想！','你又不是第一次问。'],
-   ['为什么这里一直是黄昏呀？','因为有人舍不得太阳落下。'],
-   ['你一个人的时候都在做什么？','看海。','不会无聊吗？','习惯了。'],
-   ['我们昨天也坐在这里吗？','嗯。','那明天呢？','也会的。']
- ];
- const greetings=[
-   ['你在屏幕那边，对吧？','你在跟谁说话呀？','一个很远的朋友。'],
-   ['上一次来的，也是你吧？','是上次那个朋友吗？','嗯，他又给我们带来了一小时。'],
-   ['又是你。这次准备待多久？','我给你留的位置还在。','她每天都给你留着。']
- ];
+ const privateLines=sea.dialogues.slice(36,41).map(row=>row.text);
+ const together=sea.dialogues.slice(41,47).map(row=>row.text.split('\n'));
+ const greetings=sea.dialogues.slice(47,50).map(row=>row.text.split('\n'));
  const memory=readList('catStory');
  const count=i=>Number.isSafeInteger(memory[i])&&memory[i]>=0?memory[i]:0;
  let visits=count(0),pairIndex=count(1),secret=count(2);
@@ -327,7 +402,7 @@
  let pets=0,lastPet=-Infinity,leaving=false,departure,bye,dozing=false;
  const stillness=[];
  function quiet(){
-   clearTimeout(speech);clearTimeout(reply);pending=null;whisper.textContent='';
+   exchangeId++;clearTimeout(speech);clearTimeout(reply);pending=null;whisper.textContent='';
  }
  function watch(on){
    main.classList.toggle('watching',on);
@@ -397,6 +472,10 @@
      lines=next.rest;
    }else if(occasion){
      lines=drawExchange(occasion+who);flightTurn=occasion==='flight';occasion='';
+   }else if(!recalled && previousLeaf!==undefined && visits>1){
+     const row=leaves[previousLeaf];
+     lines=isWhite?[row.white,row.black]:[row.black,row.white];
+     recalled=true;
    }else if(!isWhite&&!greeted){
      lines=greetings[Math.min(visits-1,2)];greeted=true;
    }else if(flying&&!flightTurn){
@@ -416,39 +495,11 @@
  cat25.onclick=()=>speak(false);
  // Keep a separate, browser-local rotation for each way of saying goodbye.
  const endings={
-   shore:[
-     ['回去吧。','我再陪她坐一会儿。'],
-     ['等一下。','……算了，路上小心。'],
-     ['你那边要是天黑了，','记得开灯。'],
-     ['下回不用敲门。','转三圈，我就知道是你。'],
-     ['你先走。','我想看看你那边的天色。'],
-     ['别担心。','这片海我认得路。'],
-     ['刚才那阵风，','替我带到你那边去吧。'],
-     ['趁她还在看海，','咱们悄悄说声再见。'],
-     ['今天就到这里吧。','剩下的，留给下次见面。'],
-     ['我数到三，你就走。','一，二……二。']
-   ],
-   nap:[
-     ['轻一点。','她刚睡着。'],
-     ['她说梦里有座岛。','让她多待会儿吧。'],
-     ['这次换我守着她。','你也早点休息。'],
-     ['她要是问你去哪儿了，','我就说，你去寄信了。']
-   ],
-   flight:[
-     ['船还在天上呢。','没事，我等它靠岸。'],
-     ['你先走吧。','我们坐下一班。'],
-     ['要是窗外有汽笛声，','记得抬头看一眼。']
-   ],
-   letter:[
-     ['信读完了？','回信不急，月亮认得你。'],
-     ['替我保管那封信。','别让海风吹跑了。'],
-     ['信封背面还有点空。','我留给你写明天。']
-   ],
-   lean:[
-     ['她靠得这么近，','我就不起身送你了。'],
-     ['嘘，别告诉她。','其实是我先挪过来的。'],
-     ['我的尾巴又被压住了。','……也挺好。']
-   ]
+   shore:sea.dialogues.slice(50,60).map(row=>row.text.split('\n')),
+   nap:sea.dialogues.slice(60,64).map(row=>row.text.split('\n')),
+   flight:sea.dialogues.slice(64,67).map(row=>row.text.split('\n')),
+   letter:sea.dialogues.slice(67,70).map(row=>row.text.split('\n')),
+   lean:sea.dialogues.slice(70,73).map(row=>row.text.split('\n'))
  };
  let readMoon=false;
  const log=readList('catFarewells');
@@ -457,7 +508,8 @@
    // Alternate special lines with ordinary ones to keep repeated visits varied.
    const key=scene!=='shore'&&log.at(-1)?.key===scene?'shore':scene;
    const pool=endings[key],seen=log.filter(row=>row?.key===key).slice(1-pool.length);
-   const options=pool.filter(([first])=>!seen.some(row=>row.first===first));
+   let options=pool.filter(([first])=>!seen.some(row=>row.first===first));
+   if(!options.length)options=pool;
    const pair=options[Math.floor(Math.random()*options.length)];
    log.push({key,first:pair[0]});
    if(log.length>45)log.shift();
@@ -482,17 +534,17 @@
    boat.setAttribute('aria-label',boat.title);
    boat.querySelector('span').textContent=up?'降落':'起飞';
  }
- boat.onclick=()=>{quiet();scheduleRest();altitude(!flying);occasion=flying?'flight':'dock'};
- moon.onclick=()=>{quiet();readMoon=true;occasion='moon';note('25:00   /   月光来信','给还没走的你','时间走到了尽头。\n可你似乎还不想回去。\n\n那就再待一会儿吧。');
+ boat.onclick=()=>{desktopSounds.sea('sail');quiet();scheduleRest();altitude(!flying);occasion=flying?'flight':'dock'};
+ moon.onclick=()=>{quiet();readMoon=true;occasion='moon';readLeaf(6);
  };
  function voyage(){
    const active=extra&&plate.lightMix&&main.style.getPropertyValue('--golden')==='1';
    if(aboard===active)return;
    aboard=active;
    main.classList.toggle('aboard',active);
-   boat.hidden=moon.hidden=white.hidden=cat25.hidden=$('#boatMirror').hidden=!active;
+   island.hidden=boat.hidden=moon.hidden=white.hidden=cat25.hidden=$('#boatMirror').hidden=!active;
    if(active){
-     readMoon=false;visits++;remember();greeted=false;flightTurn=false;romance=true;occasion='';
+     previousLeaf=found.at(-1);recalled=false;readMoon=false;visits++;remember();greeted=false;flightTurn=false;romance=true;occasion='';
      pets=0;pose('sit');scheduleRest();
    }else{
      stopIdle();quiet();watch(false);pose('sit');touches=0;
@@ -506,13 +558,13 @@
  let taps=0,when=-Infinity,travel=0;
  $('.cat').addEventListener('click',()=>{
    const now=performance.now();taps=now-when<1800?taps+1:1;when=now;
-   if(visits&&taps===1&&Math.random()<.25)$('#meow').textContent='今天……还转吗？';
+   if(visits&&taps===1&&Math.random()<.25)$('#meow').textContent='今天的三圈，还算数吗？';
    if(taps>=4)$('#meow').textContent=taps>=6?'……罐头呢？':'摸够了没？';
  });
  // Roll once on entry, even when the clock updates every frame.
  const nightEvents=[
-   {button:$('#phantom'),until:180,chance:0.30,inside:false},
-   {button:$('#crtNote'),until:60,chance:0.40,inside:false}
+   {button:$('#phantom'),until:180,chance:Number(leaves[4].chance)/100,inside:false},
+   {button:$('#crtNote'),until:60,chance:Number(leaves[5].chance)/100,inside:false}
  ];
  function signals(){
    const m=Number($('#skyRing').getAttribute('aria-valuenow')??-1);
@@ -527,10 +579,16 @@
  new MutationObserver(signals).observe($('#skyRing'),{attributes:true,attributeFilter:['aria-valuenow']});
  $('#skyRing').addEventListener('ringstep',e=>{
    if(extra)return;
+   const segment=Math.floor(Math.abs(travel)/720);
    travel+=e.detail;
+   if(Math.abs(travel)<4316 && Math.floor(Math.abs(travel)/720)>segment)desktopSounds.sea('turn');
+   document.dispatchEvent(new CustomEvent('sea:turn',{detail:Math.min(1,Math.abs(travel)/4316)}));
    if(Math.abs(travel)>=4316){
+     desktopSounds.sea('arrive');
      travel=0;extra=true;box=null;
-     main.dataset.island=String(Math.floor(Math.random()*4));
+     document.dispatchEvent(new CustomEvent('sea:hour',{detail:true}));
+     main.dataset.island=String(chooseIsland());
+     island.setAttribute('aria-label','读一读 · '+leaves[main.dataset.island].title);
      main.classList.add('extra-hour');main.classList.remove('leaving');coastItems.forEach(el=>el.inert=true);lightUp();$('#returnHour').hidden=false;
      $('#returnHour').focus({preventScroll:true});sync();
    }
@@ -540,7 +598,8 @@
    if(!extra)return;
    clearTimeout(departure);clearTimeout(bye);leaving=false;
    for(const el of [boat,moon,white,cat25])el.inert=false;
-   extra=false;main.classList.remove('extra-hour');coastItems.forEach(el=>el.inert=false);voyage();if(+main.style.getPropertyValue('--golden')>0)main.classList.add('leaving');lightUp(true);$('#returnHour').hidden=true;
+   desktopSounds.sea('depart');
+   extra=false;document.dispatchEvent(new CustomEvent('sea:hour',{detail:false}));main.classList.remove('extra-hour');coastItems.forEach(el=>el.inert=false);voyage();if(+main.style.getPropertyValue('--golden')>0)main.classList.add('leaving');lightUp(true);$('#returnHour').hidden=true;
    $('#skyRing').focus({preventScroll:true});sync();
  }
  $('#returnHour').onclick=farewell;
@@ -567,7 +626,7 @@
      link.hasAttribute('download')||link.target&&link.target!=='_self')return;
    e.preventDefault();
    if(boot){finishBoot();return}
-   desktopSounds.play('power',true);
+   document.dispatchEvent(new Event('sea:boot'));desktopSounds.play('power',true);
    if(reduced.matches||paused){
      boot={url:link.href,timer:setTimeout(finishBoot,260)};
      return;

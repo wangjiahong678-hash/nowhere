@@ -233,3 +233,73 @@ main.catNap #cloudCat{top:81%;width:6%;height:7%;min-height:30px}
 .crtCursor{color:#a5efc7;animation:crtCursor .46s steps(2,end) 3}
 @keyframes crtCursor{50%{opacity:0}}
 @media(prefers-reduced-motion:reduce){#crtBoot{display:none}}
+
+#island{position:absolute;left:12%;top:37%;width:17%;height:20%;min-height:44px;z-index:2;touch-action:manipulation;background:transparent;border:none;cursor:pointer}
+#island:after{content:'✦';position:absolute;right:9%;bottom:2%;color:#fff6d4;text-shadow:0 0 6px #fff3bc,0 1px 3px #97431c}
+#island:focus-visible{outline:1px dashed #fff2d1;outline-offset:4px}
+#shelf{margin:0 0 14px;font-size:16px;border-bottom:1px solid currentColor;padding:8px 0}
+dialog:has(#savedLeaves:not([hidden])),dialog:has(#signal:not([hidden])){
+ width:min(94vw,740px);background:linear-gradient(105deg,#f3e8d3,#fff8e9 65%,#f9efd9);
+ border:1px solid #dac7a4;box-shadow:0 26px 100px #02091788;color:#302e2b;scrollbar-color:#b5896c #f7edd9;
+ --rust:#944124;--line:#90683747;--muted:#75634e
+}
+dialog:has(:is(#signal,#savedLeaves):not([hidden])) .paper{padding:0 clamp(18px,4vw,40px) 18px}
+dialog:has(:is(#signal,#savedLeaves):not([hidden])) .bar{background:#fbf2e0;color:var(--rust);margin:0;border-bottom:1px solid var(--line);z-index:3}
+dialog:has(:is(#signal,#savedLeaves):not([hidden])) h2{font-size:16px;font-weight:bold;letter-spacing:.22em}
+dialog:has(:is(#signal,#savedLeaves):not([hidden])) #close{color:var(--rust);margin-right:-10px}
+dialog:has(:is(#signal,#savedLeaves):not([hidden])) :focus-visible{outline-color:var(--rust);outline-offset:1px}
+#leafList button{display:flex;width:100%;align-items:center;gap:clamp(13px,3vw,26px);padding:16px 4px;text-align:left;border-bottom:1px solid var(--line)}
+#leafList button:after{content:'›';font:26px Georgia;color:var(--rust)}
+#leafList button:hover{background:#d79e5e16}
+.leafThumb{flex:none;width:26%;aspect-ratio:1.56;border:4px solid #fffdf5;box-shadow:0 1px 4px #3b230f38;transform:rotate(-1.6deg);transition:transform .25s}
+#leafList button:nth-child(even) .leafThumb{transform:rotate(1.3deg)}
+#leafList button:hover .leafThumb{transform:none}
+.leafCopy{min-width:0;flex:1;display:grid;gap:6px}
+.leafCopy small,#signalCode{color:var(--rust);font:13px Georgia,SimSun,serif;letter-spacing:.13em}
+.leafCopy strong{font-size:clamp(18px,3vw,23px);font-weight:500;letter-spacing:.05em}
+.leafCopy>span,.leafCopy strong{overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.leafCopy>span,#savedLeaves .hint{font-size:14px;color:var(--muted)}
+#savedLeaves .hint{margin:16px 0 0;font-size:12px}
+#signal{background:none;padding:0;border:0;color:inherit;line-height:1.8}
+#leafBody{display:grid;grid-template-columns:36% 1fr;gap:clamp(22px,3vw,38px);padding:28px 0 18px}
+#leafPrint{width:100%;aspect-ratio: .81;border:7px solid #fffdf6;box-shadow:0 2px 8px #532a1426;transform:rotate(-1.5deg)}
+#leafPrint,.leafThumb{background-size:cover;background-position:center;background-repeat:no-repeat;background-color:#dd9a69}
+#leafPrint[data-view=island]{background-size:422% auto;background-position:11.8% 44%}
+.leafThumb{background-image:url(folio-thumbs.webp);background-size:100% 700%;background-origin:padding-box;background-clip:padding-box}
+[data-view=ship]:is(#leafPrint,.leafThumb){background-position:47% 62%;background-size:300% auto}
+#leafPrint[data-view=mail]{background-size:306% auto;background-position:95% 99%}
+[data-view=moon]:is(#leafPrint,.leafThumb){background-position:46% 12%;background-size:230% auto}
+#signalTitle{outline:none;font-size:clamp(23px,3vw,30px);line-height:1.45;margin:.4em 0 .6em;letter-spacing:.06em}
+#leafWriting{min-width:0;overflow-wrap:anywhere}
+#signalText{margin:0;line-height:1.92;letter-spacing:.025em;font-size:16px;white-space:pre-line}
+#postmark{margin:15px 0 4px auto;width:max-content;border:1px solid #a84631;color:#a84631;padding:2px 6px 1px;letter-spacing:.16em;transform:rotate(-4deg);font-size:13px}
+#leafPlayer:not([hidden]){display:flex;align-items:center;flex-wrap:wrap;gap:6px 12px;margin-top:18px}
+#islandSound{display:flex;align-items:center;gap:10px;min-height:44px;text-align:left;color:var(--rust);font-size:15px}
+#islandSound:before{content:'▶';font:13px/36px sans-serif;background:var(--rust);color:#fff6df;width:36px;border-radius:50%;text-align:center}
+#islandSound[aria-pressed=true]:before{content:'■'}
+#soundAction{display:block;font-size:12px;letter-spacing:.09em;color:var(--muted)}
+#leafVolume{margin:0;flex:1;min-width:64px;width:80px;height:32px;appearance:none;background:linear-gradient(to right,var(--rust) var(--fill),#dac6aa var(--fill)) center / 100% 2px no-repeat;cursor:pointer;accent-color:var(--rust)}
+#leafVolume::-webkit-slider-thumb{appearance:none;height:12px;width:12px;background:var(--rust);border-radius:50%}
+.leafTools,#leafNav:not([hidden]){display:flex;align-items:center;justify-content:space-between;gap:10px}
+.leafTools{border-top:1px solid var(--line);padding-top:6px;color:var(--rust);font-size:15px}
+.leafTools button{min-height:44px}
+.leafTools button:disabled{opacity:.35;cursor:default}
+#leafNumber{font:13px Georgia;color:var(--muted);white-space:nowrap}
+#leafSave{color:var(--rust);font-size:13px}
+#island[hidden],#shelf[hidden],#islandSound[hidden]{display:none}
+@media(max-width:640px){
+ #leafBody{display:block;padding:16px 0 10px}
+ #leafPrint{height:clamp(112px,18svh,172px);aspect-ratio:auto;border:0;transform:none}
+ #leafPrint[data-view=island]{background-size:min(320%,102svh) auto;background-position:8.1% 44%}
+ #leafPlayer:not([hidden]){margin:5px 0 12px;gap:24px}
+ #leafWriting{margin-top:12px}
+ #signalText{font-size:15px;line-height:1.8}
+ #signalTitle{margin:.2em 0 .4em}
+ #leafList button{padding:14px 0;gap:12px}
+ .leafThumb{width:29%;aspect-ratio:1.44;border-width:3px}
+ .leafCopy>span{font-size:12px}
+ .leafCopy small{font-size:11px}
+ .leafTools{font-size:14px;gap:3px}
+ #leafNav:not([hidden]){gap:7px}
+}
+@media(prefers-reduced-motion:reduce){.leafThumb{transition:none}}
