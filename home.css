@@ -42,7 +42,7 @@ footer button,.controls{display:flex;align-items:center;gap:14px;font:14px Georg
 .dot{height:7px;width:7px;border-radius:50%;background:var(--amber);box-shadow:0 0 12px #ff965a}
 dialog{width:min(91%,560px);padding:0;color:var(--ink);background:#0c1d32;border:1px solid #fff3;border-radius:3px;max-height:90svh}
 dialog[open]{animation:appear .36s}
-dialog:has(#album:not([hidden])){width:min(94%,940px)}
+
 dialog::backdrop{background:#050f20c9;backdrop-filter:blur(9px)}
 .paper{padding:0 clamp(20px,3vw,40px) 28px}
 .bar{display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;background:#0c1d32;z-index:1;border-bottom:1px solid #ffffff26;margin-bottom:20px}

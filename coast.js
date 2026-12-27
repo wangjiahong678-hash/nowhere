@@ -7,19 +7,6 @@ for(const [page,spot] of Object.entries({memory:'花枝',map:'游轮',bottles:'�
 const memories=[...sea.memories.slice().reverse().map(e=>[e.date,e.title,e.text,e.image]),
  ...content.diary.map(e=>[e.date||'未注明',e.title,e.text,e.image?'nowhere/'+e.image:''])
 ];
-const yearOf=m=>m[0].split('-')[0];
-function timeline(year){
-  $('#events').replaceChildren();
-  for(const m of memories.filter(m=>year==='全部'||yearOf(m)===year).reverse()){
-    const item=el('article','');
-    if(m[3]){const img=el("img","");img.src=m[3];img.alt=m[1];img.loading="lazy";img.decoding="async";item.append(img)}
-    item.append(el('time',m[0]),el('h3',m[1]),el('p',m[2]));
-    $('#events').append(item);
-  }
-  for(const b of $('#years').children)b.setAttribute('aria-pressed',b.textContent===year);
-}
-for(const year of new Set(['全部',...memories.map(yearOf)]))$('#years').append(action(year,()=>timeline(year)));
-timeline('全部');
 function pick(arr,last){
   const pool=arr.filter(x=>x!==last);
   return pool.length?pool[Math.floor(Math.random()*pool.length)]:arr[0];
@@ -33,7 +20,7 @@ function remember(){
   const print=$('#memory .print');
   print.style.backgroundImage=fragment[3]?'url("'+fragment[3]+'")':'';
   print.style.backgroundSize=fragment[3]?'cover':'';
-  timeline(yearOf(fragment));
+
 }
 $('#again').onclick=()=>{desktopSounds.sea('page');remember()};
 const light=$('#light');

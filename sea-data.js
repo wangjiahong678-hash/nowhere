@@ -49,31 +49,36 @@ globalThis.SEA_DATA = {
       "date": "2025-10-21",
       "title": "迎新晚会",
       "text": "从看台望下去，灯光一路追进镜头。照片里最亮的地方，反倒什么也看不清。",
-      "image": ""
+      "image": "",
+      "scene": "party"
     },
     {
       "date": "2025-04-04",
       "title": "同我啜泣，同我共鸣",
       "text": "那天拍了六张花。后来一点点褪去四周的颜色，舍不得动的，是花瓣上那一点粉。",
-      "image": ""
+      "image": "",
+      "scene": "spring"
     },
     {
       "date": "童年",
       "title": "上学的路",
       "text": "幼儿园，小学。相册里缺了好几页，闭上眼睛，路却还连着。",
-      "image": ""
+      "image": "",
+      "scene": "school"
     },
     {
       "date": "童年",
       "title": "放暑假了",
       "text": "老商街挨着小吃街，再往记忆里走几步，是那个平平无奇的广场。暑假好像就从那里开始。",
-      "image": ""
+      "image": "",
+      "scene": "summer"
     },
     {
       "date": "童年",
       "title": "老小区",
       "text": "想起小时候，最先回来的总是那个旧小区。连我自己都还没走进画面。",
-      "image": ""
+      "image": "",
+      "scene": "home"
     }
   ],
   "places": [

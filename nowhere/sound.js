@@ -251,6 +251,8 @@ const desktopSounds = (() => {
         brush(.052,930,4500,.3,.093,.067);
         brush(.16,3600,670,.179,.068,.018);
         contact(.213,172,.27);break;
+      case 'lampOn':case 'lampOff':
+        contact(0,620,.61);contact(.046,name==='lampOn'?345:248,.92);break;
       case 'photo':contact(0,410,.77);brush(.023,1560,470,.18,.071,.019);contact(.097,252,.59);break;
       case 'bottle':drop(0,395);glass(.082,1040);drop(.19,591);break;
       case 'sail':brush(0,270,1140,.92,.115,.182);brush(.12,1550,300,.94,.069,.24);break;

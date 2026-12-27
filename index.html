@@ -25,21 +25,25 @@
 <link rel="icon" href="favicon-32.png" type="image/png" sizes="32x32">
 <link rel="apple-touch-icon" href="apple-touch-icon.png" sizes="180x180">
 <link rel="preload" as="image" href="sunset-core.webp">
-<link rel="stylesheet" href="home.css?v=fine1">
+<link rel="stylesheet" href="home.css?v=road8">
 <link rel="stylesheet" href="coast.css?v=fine1">
 <script defer src="daylight.js?v=fine1"></script>
 <script defer src="nowhere/content.js?v=cats2"></script>
-<script defer src="nowhere/sound.js?v=cats3"></script>
-<script defer src="sea-data.js?v=radio7"></script>
-<script defer src="published.js?v=fine1"></script>
-<script defer src="home.js?v=fine1"></script>
+<script defer src="nowhere/sound.js?v=cats4"></script>
+<script defer src="sea-data.js?v=road8"></script>
+<script defer src="published.js?v=album7"></script>
+<script defer src="home.js?v=road8"></script>
 <script defer src="breeze.js?v=fine1"></script>
-<script defer src="coast.js?v=radio7"></script>
+<script defer src="coast.js?v=road8"></script>
 <noscript><style>.stage{background-image:url(harbor.webp)}</style></noscript>
 <link rel="stylesheet" href="shore.css?v=radio7">
-<script defer src="shore.js?v=radio8"></script>
+<script defer src="shore.js?v=road8"></script>
 <script defer src="swell.js"></script><link rel="stylesheet" href="seasons.css?v=fine1">
 <script defer src="seasons.js?v=cats2"></script>
+<link rel="stylesheet" href="album/book.css?v=71">
+<script defer src="album/book.js?v=82"></script>
+<link rel="stylesheet" href="timeline/road.css?v=82">
+<script defer src="timeline/road.js?v=82"></script>
 <meta property="og:url" content="https://wangjiahong678-hash.github.io/nowhere/"></head>
 <body>
 <main>
@@ -133,9 +137,20 @@
 </main>
 <dialog aria-labelledby="heading">
 <div class="paper">
+<div id="desk" aria-hidden="true"><canvas id="lamplight" width="256" height="160"></canvas></div>
+<button type="button" id="lamp" aria-label="台灯" aria-pressed="false"></button>
 <div class="bar">
+  <div id="albumBrand"><span class="seaMark"></span><span id="bookName"></span><span class="slash">/</span></div>
   <button id="leaveZoom" aria-label="返回影集" title="返回影集">‹</button>
   <h2 id="heading"></h2>
+  <div id="bookMenu">
+    <button id="showReel" aria-label="自动放映" title="自动放映" aria-pressed="false"><i aria-hidden="true"></i></button>
+    <button id="phaseButton" aria-label="切换海岸与书桌光线" title="切换海岸与书桌光线" aria-expanded="false" aria-controls="bookLights"><i class="bookIcon" aria-hidden="true"></i></button>
+    <div id="bookLights" hidden role="group" aria-label="海岸与书桌的光线">
+      <button data-sky="dawn">清晨</button><button data-sky="day">白昼</button><button data-sky="dusk">黄昏</button><button data-sky="night">深夜</button><button data-sky="auto">回到现在</button>
+    </div>
+    <button id="overview" aria-expanded="false" aria-controls="directory"><i class="bookIcon" aria-hidden="true"></i><span>目录</span></button>
+  </div>
   <div id="lens" role="group" aria-label="照片缩放">
     <button id="smaller" aria-label="缩小" title="缩小 (−)">−</button>
     <button id="resetPhoto" aria-label="适应屏幕" title="适应屏幕 (0)">100%</button>
@@ -143,12 +158,32 @@
   </div>
   <button id="close" aria-label="关闭">×</button>
 </div>
-<section id="album">
-<div class="tools"><button id="favorite" aria-pressed="false">♡ 收藏</button><button id="overview" aria-expanded="false" aria-controls="contactSheet">▦　全部照片</button><button id="filter" aria-pressed="false">只看收藏</button></div>
-<p id="albumStatus" role="status"></p>
-<div id="contactSheet" hidden></div>
-<figure><button id="enlarge" aria-label="放大照片"><picture><source id="finePhoto" type="image/avif"><img id="shot" alt="" decoding="async" draggable="false"></picture></button><figcaption><h3></h3><p></p></figcaption></figure>
-<div class="controls"><button id="prev" aria-label="上一张">←</button><output id="photoCount" aria-live="polite"></output><button id="next" aria-label="下一张">→</button></div>
+<section id="album" hidden>
+  <div id="directory" hidden>
+    <div class="indexHead">
+      <h3>影集目录</h3>
+      <div id="rollTabs" role="group" aria-label="选择相册"></div>
+      <div id="indexYears" role="group" aria-label="按拍摄年份查看"></div>
+    </div>
+    <div id="contactSheet" hidden></div>
+  </div>
+  <figure id="spread">
+    <button id="enlarge" aria-label="放大照片"><picture><source id="finePhoto" type="image/avif"><img id="shot" alt="" decoding="async" draggable="false"></picture></button>
+    <div class="mountInfo">
+      <span class="seaMark" aria-hidden="true"></span><time id="shotDate"></time>
+      <button id="readFull"><i class="bookIcon" aria-hidden="true"></i>放大看</button>
+    </div>
+    <figcaption><h3><span id="photoTitle"></span><span class="stamp">私藏</span></h3><p></p></figcaption>
+    <div id="negative" role="group" aria-label="邻近照片"></div>
+    <button id="favorite" aria-pressed="false" aria-label="收藏"><i class="bookIcon" aria-hidden="true"></i></button>
+    <div id="yearTabs" role="group" aria-label="按年份翻阅"></div>
+  </figure>
+  <div class="controls">
+    <button id="prev" aria-label="上一张"><i class="bookIcon" aria-hidden="true"></i></button>
+    <output id="photoCount" aria-live="polite"></output>
+    <button id="next" aria-label="下一张"><i class="bookIcon" aria-hidden="true"></i></button>
+  </div>
+  <p id="albumStatus" role="status"></p>
 </section>
 <section id="guide"><p class="hint" id="clock"></p><button id="shelf" hidden>翻开记忆册　↗</button><div id="seasonPicker" role="group" aria-label="选择季节">
   <button type="button" id="seasonToggle" role="switch" aria-checked="false" aria-controls="seasonSettings"><span>季节效果</span><span aria-hidden="true" id="seasonState">关</span></button>
@@ -179,7 +214,7 @@
 <div class="leafTools"><button id="toShelf">☰　目录</button><div id="leafNav" hidden>
 <button id="leafPrev">上一页</button><span id="leafNumber"></span><button id="leafNext">下一页</button>
 </div></div><div id="leafSave" role="status"></div>
-</section><section id="notes"><div id="years" class="row"></div><div id="events"></div></section>
+</section>
 <section id="memory"><div class="print"></div><h3></h3><p></p><div class="tools"><button data-page="notes">回到时光轴</button><button id="again">再拾一片 ↻</button></div></section>
 <section id="map">
 <p class="hint">记忆里的小城 · 示意图，点地图标记查看。也可以在空白处留下自己的足迹。</p>
@@ -240,4 +275,24 @@
 <a class="enter" href="nowhere/index.html">去 Nowhere 看看　↗</a>
 </section>
 </div></dialog>
+<dialog id="road" aria-label="时光轴">
+<div id="streets" aria-hidden="true"></div>
+<div id="roadView">
+  <div class="roadTop"><span class="seaMark" aria-hidden="true"></span><span id="roadBrand"></span><i>/</i>时光轴<button id="roadQuiet" aria-label="沉浸模式" aria-pressed="false" title="沉浸模式 · 点击空白处切换"><svg width="22" height="22" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.6"><path d="M3 9V4h5m8 0h5v5m0 6v5h-5M8 20H3v-5"/><circle cx="12" cy="12" r="3"/></svg></button><button id="roadList" aria-expanded="false">目录</button><button id="roadExit" aria-label="关闭时光轴">×</button></div>
+  <div id="chapter">
+    <div aria-live="polite"><time id="chapterDate"></time><h2 id="chapterTitle"></h2><p id="chapterText"></p></div>
+    <button id="listenRoad" aria-pressed="false"><i></i><span></span><b></b></button>
+    <button id="unseal"><span class="kraft" aria-hidden="true"><i></i></span><span>拆开来信 ↗</span></button>
+  </div>
+  <div id="trail"><button aria-label="上一段记忆" id="roadBack">←</button><div id="stops"></div><button aria-label="下一段记忆" id="roadNext">→</button></div>
+</div>
+<div id="roadOverlay" hidden>
+  <div id="roadPaper">
+    <button id="roadFold" aria-label="返回时光轴">×</button>
+    <div id="roadIndex" hidden><h3>记忆目录</h3><div id="roadYears"></div><div id="entries"></div></div>
+    <article id="roadStation" hidden><time></time><h3></h3><p></p><div id="enclosures"></div><div id="roadLinks"></div></article>
+  </div>
+</div>
+<audio id="roadAudio" preload="none" loop></audio>
+</dialog>
 </body></html>

@@ -212,12 +212,13 @@
   lightCanvas.addEventListener('paint',updateSky);
   document.addEventListener('coastseason',updateSky);
   function save(){writeStore('shore',{live,level:+level.value,air:+air.value,effects:+effects.value})}
-  let readingIsland=false;
+  let readingIsland=false, onRoad=false;
+  document.addEventListener('timeline:active',event=>{onRoad=event.detail;volumes()});
   document.addEventListener('island:play',()=>{readingIsland=true;volumes()});
   document.addEventListener('island:stop',()=>{readingIsland=false;volumes()});
   function volumes(){
-    const m=+level.value/100*(readingIsland ? .32 : 1),a=+air.value/100*(readingIsland ? .14 : 1);
-    tide.volume=m;tide.muted=!m;horn.volume=+effects.value/100*.34;horn.muted=!+effects.value||hour;
+    const m=+level.value/100*(readingIsland ? .32 : 1),a=onRoad?0:+air.value/100*(readingIsland ? .14 : 1);
+    tide.volume=m;tide.muted=!m;horn.volume=+effects.value/100*.34;horn.muted=!+effects.value||hour||onRoad;
     document.dispatchEvent(new CustomEvent('sea:levels',{detail:{effects:+effects.value/100,air:+air.value/100}}));
     for(const s of [level,air,effects]){s.nextElementSibling.textContent=s.value+'%';s.style.setProperty('--fill',s.value+'%')}
     if(ctx){fieldMix();fade(score,live?m:0,live ? .28 : .055);fade(coast,a*(hour ? .18 : 1),.64);blend()}
